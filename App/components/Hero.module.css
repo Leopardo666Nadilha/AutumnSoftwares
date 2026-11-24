@@ -1,0 +1,644 @@
+/* Estilos do hero da página inicial (components/Hero.js) */
+
+.hero {
+    --hero-ink: #FBF6F0;
+    --hero-muted: rgba(245, 239, 232, 0.8);
+    --hero-gold: #F2B544;
+    --hero-terracotta: #E07A5F;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - 70px);
+    min-height: calc(100svh - 70px);
+    padding: 96px clamp(20px, 6vw, 96px) 120px;
+    background-color: #1A120D; /* Aparece só enquanto a imagem carrega */
+    color: var(--hero-ink);
+}
+
+/* ---------- Fundo ---------- */
+
+.media {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+}
+
+/* Zoom lento de entrada (efeito Ken Burns), só na primeira exibição */
+.mediaZoom {
+    position: absolute;
+    inset: 0;
+    animation: heroZoom 2.6s var(--ease-out) both;
+}
+
+.image {
+    object-fit: cover;
+    object-position: 60% 40%;
+}
+
+/* Escurece o lado do texto para garantir contraste sobre o céu claro da
+   foto. À direita fica mais leve, só o bastante para as janelas da
+   vitrine se destacarem sem esconder as folhas e o prédio. */
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse 55% 65% at 12% 55%, rgba(217, 95, 67, 0.22), transparent 70%),
+        linear-gradient(100deg, rgba(22, 15, 11, 0.9) 0%, rgba(22, 15, 11, 0.74) 38%, rgba(22, 15, 11, 0.45) 65%, rgba(22, 15, 11, 0.38) 100%),
+        linear-gradient(to top, rgba(22, 15, 11, 0.6), transparent 40%);
+}
+
+/* ---------- Folhas caindo ---------- */
+
+.leaves {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.leaf {
+    position: absolute;
+    top: -40px;
+    left: var(--left);
+    width: var(--size);
+    height: var(--size);
+    opacity: 0;
+    animation: leafFall var(--fall) linear var(--delay) infinite;
+}
+
+.leafShape {
+    display: block;
+    width: 100%;
+    height: 100%;
+    animation: leafSway var(--sway) ease-in-out var(--delay) infinite alternate;
+}
+
+.leafVein {
+    fill: none;
+    stroke: rgba(40, 20, 10, 0.35);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+}
+
+.tone0 { fill: #E3A33B; }
+.tone1 { fill: #D95F43; }
+.tone2 { fill: #B8682A; }
+
+/* ---------- Conteúdo ---------- */
+
+/* Texto à esquerda e vitrine de projetos à direita */
+.inner {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(32px, 4vw, 72px);
+}
+
+.content {
+    position: relative;
+    width: 100%;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 12px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--hero-ink);
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    animation: revealUp 0.8s var(--ease-out) 0.15s both;
+}
+
+.eyebrowDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--hero-gold);
+    animation: pulse 2.4s ease-out 1s infinite;
+}
+
+.title {
+    margin-top: 28px;
+    font-size: clamp(2.5rem, 4.6vw, 4.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--hero-ink);
+    text-wrap: balance;
+}
+
+/* Cada palavra entra com atraso escalonado pela variável --i (Hero.js) */
+.word {
+    display: inline-block;
+    animation: wordIn 0.9s var(--ease-out) calc(0.35s + var(--i) * 0.09s) both;
+}
+
+.highlightWord {
+    position: relative;
+    white-space: nowrap;
+}
+
+.highlight {
+    font-style: italic;
+    padding-right: 0.08em; /* Evita cortar a inclinação do itálico no background-clip */
+    background-image: linear-gradient(100deg, #F6C453 0%, #EE9A4A 40%, #E07A5F 70%, #F6C453 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s ease-in-out 1.6s infinite alternate;
+}
+
+/* Sublinhado "desenhado à mão" que se traça depois que a palavra aparece */
+.underline {
+    position: absolute;
+    left: 0;
+    bottom: -0.14em;
+    width: 100%;
+    height: 0.28em;
+    overflow: visible;
+}
+
+.underline path {
+    fill: none;
+    stroke: var(--hero-terracotta);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 320;
+    stroke-dashoffset: 320;
+    animation: draw 1s cubic-bezier(0.65, 0, 0.35, 1) 1.25s forwards;
+}
+
+.subtitle {
+    margin-top: 28px;
+    max-width: 560px;
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    line-height: 1.65;
+    color: var(--hero-muted);
+    animation: revealUp 0.9s var(--ease-out) 0.9s both;
+}
+
+.actions {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    animation: revealUp 0.9s var(--ease-out) 1.05s both;
+}
+
+.ctaPrimary,
+.ctaSecondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 26px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.ctaPrimary {
+    position: relative;
+    overflow: hidden;
+    color: #2A1A10;
+    background-image: linear-gradient(135deg, #F6C453 0%, #E8923F 55%, #E07A5F 100%);
+    box-shadow: 0 10px 30px -10px rgba(224, 122, 95, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Brilho que atravessa o botão ao passar o mouse */
+.ctaPrimary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s var(--ease-out);
+}
+
+.ctaPrimary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px -10px rgba(224, 122, 95, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.ctaPrimary:hover::after {
+    transform: translateX(120%);
+}
+
+.ctaArrow {
+    font-size: 1.1rem;
+    transition: transform 0.25s var(--ease-out);
+}
+
+.ctaPrimary:hover .ctaArrow {
+    transform: translateX(4px);
+}
+
+.ctaSecondary {
+    color: var(--hero-ink);
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+.ctaSecondary:hover {
+    transform: translateY(-2px);
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.ctaPrimary:focus-visible,
+.ctaSecondary:focus-visible {
+    outline: 2px solid var(--hero-gold);
+    outline-offset: 3px;
+}
+
+.services {
+    margin-top: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    font-size: 0.9rem;
+    color: var(--hero-muted);
+    animation: revealUp 0.9s var(--ease-out) 1.2s both;
+}
+
+.service {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.serviceIcon {
+    font-size: 1.15rem;
+    color: var(--hero-gold);
+}
+
+/* ---------- Vitrine de projetos ---------- */
+
+.showcase {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 18px;
+}
+
+/* Palco com proporção fixa; as janelas são posicionadas em % dentro dele */
+.showcaseStage {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 1 / 0.82;
+    perspective: 1600px;
+}
+
+/* .shot: entrada escalonada (--n) | .frame: flutuação contínua e inclinação.
+   Ficam em elementos separados para as animações não disputarem o transform. */
+.shot {
+    position: absolute;
+    display: block;
+    border-radius: 14px;
+    animation: shotIn 1.1s var(--ease-out) calc(0.75s + var(--n) * 0.18s) both;
+}
+
+/* Janela grande ao centro, com duas menores à frente nos cantos */
+.shotMain {
+    top: 12%;
+    left: 8%;
+    width: 80%;
+    z-index: 1;
+    --rot: 0deg;
+    --float: 8.5s;
+}
+
+.shotTop {
+    top: 0;
+    right: 0;
+    width: 46%;
+    z-index: 2;
+    --rot: 3deg;
+    --float: 7s;
+}
+
+.shotBottom {
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    z-index: 3;
+    --rot: -2.5deg;
+    --float: 6.5s;
+}
+
+.frame {
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: #14100D;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+        0 30px 60px -20px rgba(0, 0, 0, 0.65),
+        0 12px 24px -12px rgba(0, 0, 0, 0.5);
+    rotate: var(--rot);
+    animation: float var(--float) ease-in-out calc(2s + var(--n) * 0.6s) infinite;
+    transition: scale 0.4s var(--ease-out), rotate 0.4s var(--ease-out), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+/* Ao passar o mouse, a janela vem para frente, endireita e cresce um pouco */
+.shot:hover,
+.shot:focus-visible {
+    z-index: 4;
+}
+
+.shot:hover .frame,
+.shot:focus-visible .frame {
+    scale: 1.04;
+    rotate: 0deg;
+    border-color: rgba(242, 181, 68, 0.55);
+    box-shadow:
+        0 40px 80px -20px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(242, 181, 68, 0.25);
+}
+
+.shot:focus-visible {
+    outline: 2px solid var(--hero-gold);
+    outline-offset: 4px;
+}
+
+/* Barra de navegador estilizada com o domínio do projeto */
+.frameBar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background-color: rgba(38, 30, 25, 0.92);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.frameDots {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.frameDots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.frameDots span:first-child {
+    background-color: #E07A5F;
+}
+
+.frameUrl {
+    flex: 1;
+    min-width: 0;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    color: rgba(245, 239, 232, 0.6);
+    background-color: rgba(255, 255, 255, 0.06);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Recorte padronizado em 16:10 para todas as telas terem a mesma proporção */
+.frameScreen {
+    position: relative;
+    aspect-ratio: 16 / 10;
+}
+
+.frameImage {
+    object-fit: cover;
+}
+
+.showcaseCaption {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--hero-muted);
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: color 0.25s ease, background-color 0.25s ease;
+    animation: revealUp 0.9s var(--ease-out) 1.5s both;
+}
+
+.showcaseCaption:hover {
+    color: var(--hero-ink);
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.showcaseCaption:focus-visible {
+    outline: 2px solid var(--hero-gold);
+    outline-offset: 3px;
+}
+
+/* ---------- Animações ---------- */
+
+@keyframes heroZoom {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+}
+
+@keyframes revealUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wordIn {
+    from { opacity: 0; transform: translateY(0.45em); filter: blur(10px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes shimmer {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+
+@keyframes draw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(242, 181, 68, 0.55); }
+    70% { box-shadow: 0 0 0 10px rgba(242, 181, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(242, 181, 68, 0); }
+}
+
+@keyframes leafFall {
+    0% { transform: translateY(-5vh); opacity: 0; }
+    10% { opacity: 0.85; }
+    85% { opacity: 0.85; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+@keyframes leafSway {
+    from { transform: translateX(-18px) rotate(-35deg); }
+    to { transform: translateX(18px) rotate(40deg); }
+}
+
+@keyframes shotIn {
+    from { opacity: 0; transform: translateY(40px) rotateX(12deg) scale(0.96); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Começa e termina em 0 para não dar salto quando a flutuação inicia
+   (ela tem atraso; antes dele a janela está parada na posição 0). */
+@keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+}
+
+/* Parallax ao rolar: a foto desce mais devagar que a página e o texto
+   some aos poucos. Só em navegadores com scroll-driven animations; nos
+   demais o hero apenas rola normalmente. */
+@supports (animation-timeline: scroll()) {
+    .media {
+        animation: heroParallax linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+    }
+
+    .content {
+        animation: contentOut linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 70vh;
+    }
+
+    /* A vitrine sobe um pouco mais rápido que o texto, dando profundidade */
+    .showcaseStage {
+        animation: showcaseOut linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 80vh;
+    }
+
+    @keyframes heroParallax {
+        to { transform: translateY(18%); }
+    }
+
+    @keyframes contentOut {
+        to { opacity: 0; transform: translateY(-40px); }
+    }
+
+    @keyframes showcaseOut {
+        to { opacity: 0; transform: translateY(-90px); }
+    }
+}
+
+/* ---------- Responsivo ---------- */
+
+/* Tablet: a vitrine desce para baixo do texto */
+@media (max-width: 1099px) {
+    /* Texto ocupa a largura toda: escurecimento uniforme em vez de lateral */
+    .overlay {
+        background:
+            radial-gradient(ellipse 90% 50% at 20% 35%, rgba(217, 95, 67, 0.2), transparent 70%),
+            linear-gradient(180deg, rgba(22, 15, 11, 0.62) 0%, rgba(22, 15, 11, 0.78) 60%, rgba(22, 15, 11, 0.88) 100%);
+    }
+
+    .inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 56px;
+    }
+
+    .title {
+        font-size: clamp(2.5rem, 7vw, 4.25rem);
+    }
+
+    .showcase {
+        align-items: center;
+    }
+
+    .showcaseStage {
+        max-width: 600px;
+    }
+}
+
+/* Celular: a vitrine sai do hero (os projetos aparecem logo abaixo,
+   em "Projetos de destaque") para o texto e os botões caberem na tela */
+@media (max-width: 767px) {
+    .showcase {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        align-items: flex-start;
+        padding: 56px 20px 110px;
+    }
+
+    .title {
+        margin-top: 22px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .ctaPrimary,
+    .ctaSecondary {
+        width: 100%;
+    }
+
+    .services {
+        margin-top: 32px;
+        gap: 10px 18px;
+    }
+
+    /* Menos folhas em telas pequenas */
+    .leaf:nth-child(even) {
+        display: none;
+    }
+}
+
+/* ---------- Acessibilidade: movimento reduzido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .leaves {
+        display: none;
+    }
+
+    .media,
+    .mediaZoom,
+    .content,
+    .eyebrow,
+    .eyebrowDot,
+    .word,
+    .highlight,
+    .subtitle,
+    .actions,
+    .services,
+    .showcaseStage,
+    .shot,
+    .frame,
+    .showcaseCaption {
+        animation: none;
+    }
+
+    .underline path {
+        animation: none;
+        stroke-dashoffset: 0;
+    }
+}

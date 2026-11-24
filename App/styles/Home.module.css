@@ -1,95 +1,5 @@
 /* Estilos exclusivos da página inicial (pages/index.js) */
 
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.destaqueTitle {
-    color: #D69E2E;
-}
-
-.heroSection {
-    height: calc(100vh - 70px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    text-align: center;
-}
-
-.heroOverlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
-    z-index: 1;
-}
-
-.heroContent h1 {
-    font-size: 4rem;
-    color: var(--color-text-title);
-    opacity: 0;
-    animation: fadeInUp 1s ease-out 0.5s forwards;
-}
-
-.heroContent p {
-    font-size: 1.25rem;
-    color: #EAE6E3;
-    opacity: 0;
-    animation: fadeInUp 1s ease-out 0.8s forwards;
-}
-
-.heroButtons {
-    margin-top: 30px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    opacity: 0;
-    animation: fadeInUp 1s ease-out 1s forwards;
-}
-
-.heroCtaPrimary {
-    background-color: #D69E2E;
-    color: #2D2B29;
-    padding: 12px 28px;
-    border-radius: 8px;
-    font-weight: 600;
-    min-width: 280px;
-    text-align: center;
-    transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.heroCtaPrimary:hover {
-    transform: scale(1.05);
-    filter: brightness(1.1);
-}
-
-.heroCtaSecondary {
-    background-color: var(--color-button-background);
-    color: var(--color-button-text);
-    padding: 12px 28px;
-    border-radius: 8px;
-    font-weight: 600;
-    min-width: 280px;
-    text-align: center;
-    transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.heroCtaSecondary:hover {
-    transform: scale(1.05);
-    filter: brightness(1.2);
-}
-
 .compromiseContainer {
     background-image: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), url('/section-bg.jpg');
     background-size: cover;
@@ -220,14 +130,6 @@
 }
 
 @media (max-width: 1024px) {
-    .heroContent h1 {
-        font-size: 3rem;
-    }
-
-    .heroContent p {
-        font-size: 1.1rem;
-    }
-
     .compromiseBanner {
         flex-direction: column;
         align-items: center;
@@ -240,18 +142,3 @@
     }
 }
 
-@media (max-width: 768px) {
-    .heroContent h1 {
-        font-size: 2.5rem;
-    }
-
-    .heroButtons {
-        flex-direction: column;
-    }
-
-    .heroCtaPrimary,
-    .heroCtaSecondary {
-        width: 100%;
-        max-width: 300px;
-    }
-}

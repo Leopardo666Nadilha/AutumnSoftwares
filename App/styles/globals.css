@@ -11,8 +11,8 @@
   um @keyframes local correspondente, então uma referência a um keyframe
   definido só aqui nunca casaria com nada dentro do módulo. Cada módulo
   que precisa de uma animação declara o próprio @keyframes localmente
-  (ex: Home.module.css e ScrollDownIndicator.module.css duplicam o
-  mesmo fadeInUp de propósito).
+  (ex: components/Hero.module.css e ScrollDownIndicator.module.css têm
+  cada um os seus).
 
   Todo o resto (header/footer, hero, cards, formulário, etc.) vive em
   CSS Modules ao lado de cada componente/página:

@@ -1,5 +1,5 @@
 /*
-  @keyframes local (duplicado do mesmo em styles/Home.module.css):
+  @keyframes local de propósito:
   CSS Modules hasheia o nome usado em "animation:" mesmo sem @keyframes
   local, então uma referência a um keyframe definido só em outro
   arquivo (ou no global) nunca casa com nada e a animação não roda.
@@ -19,6 +19,7 @@
     position: absolute;
     bottom: 30px;
     left: 50%;
+    translate: -50% 0; /* Centraliza sem conflitar com o transform do fadeInUp */
     cursor: pointer;
     opacity: 0;
     z-index: 2;

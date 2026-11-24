@@ -1,16 +1,14 @@
 import Head from 'next/head';
 import useFadeIn from '../lib/useFadeIn';
-import ScrollDownIndicator from '../components/ScrollDownIndicator';
+import Hero from '../components/Hero';
 import PortfolioHighlights from '../components/PortfolioHighlights';
 import Link from 'next/link';
-import Image from 'next/image';
 import { PiCompass, PiClock, PiCode } from 'react-icons/pi';
 import { RiDoubleQuotesR } from 'react-icons/ri';
 import styles from '../styles/Home.module.css';
 import sections from '../styles/shared/sections.module.css';
 import typography from '../styles/shared/typography.module.css';
 import { SITE_URL } from '../lib/siteConfig';
-import mainBg from '../public/main-bg.jpg';
 import portfolioPreview3 from '../public/portfolio-preview-3.jpg';
 import portfolioPreview4 from '../public/portfolio-preview-4.jpg';
 import portfolioPreview5 from '../public/portfolio-preview-5.jpg';
@@ -50,29 +48,7 @@ export default function HomePage() {
                 <meta property="og:url" content={SITE_URL} />
                 <link rel="canonical" href={SITE_URL} />
             </Head>
-            {/*Seção que terá a imagem de fundo */}
-            <section className={styles.heroSection}>
-                <Image
-                    src={mainBg}
-                    alt="Folhas de outono em primeiro plano com um prédio moderno ao fundo"
-                    fill
-                    sizes="100vw"
-                    quality={75}
-                    placeholder="blur"
-                    preload
-                    style={{ zIndex: 0, objectFit: 'cover' }}
-                />
-                <div className={styles.heroOverlay}></div>
-                <div className={styles.heroContent} style={{ zIndex: 1 }}>
-                    <h1>Suas ideias <strong className={styles.destaqueTitle}>amadurecidas</strong> em software.</h1>
-                    <p>Transformando ideias em soluções digitais robustas e personalizadas.</p>
-                    <div className={styles.heroButtons}>
-                        <Link href="/solicitacao" className={styles.heroCtaPrimary}>Solicitar Projeto</Link>
-                        <Link href="/portfolio" className={styles.heroCtaSecondary}>Conheça nosso Portfólio</Link>
-                    </div>
-                </div>
-                <ScrollDownIndicator />
-            </section>
+            <Hero />
 
             {/* Seção de destino para a rolagem */}
             <section id="next-section" className={`${sections.nextSection} fade-in-section`}>
