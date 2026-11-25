@@ -1,6 +1,6 @@
 /*
-  Padrão de "seção com benefícios em cards", reaproveitado na Home
-  (seção "Software sob demanda") e na Sobre (seção "Parceria Real").
+  Padrão de "seção com benefícios em cards", usado na Sobre (seção
+  "Parceria Real"). .nextSection também é usada pelo PortfolioHighlights.
 */
 
 .nextSection {

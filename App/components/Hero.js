@@ -8,13 +8,13 @@ import previewPrimeCare from '../public/portfolio-preview-3.jpg';
 import previewMotorTributario from '../public/portfolio-preview-4.jpg';
 import previewAutumnRunes from '../public/portfolio-preview-5.jpg';
 
-// Telas de projetos reais exibidas à direita do texto. A posição de cada
-// janela (position) vem do CSS; focus é o object-position do recorte da
-// imagem; id é o mesmo slug usado em /portfolio#id.
+// Telas de projetos reais exibidas à direita do texto. Cada janela leva ao
+// site do projeto (url) em nova guia. A posição de cada janela (position)
+// vem do CSS; focus é o object-position do recorte da imagem.
 const SHOWCASE = [
-    { id: 'MotorTributario', title: 'Motor Tributário Autumn', domain: 'fiscal.autumnsoftwares.com', image: previewMotorTributario, position: 'main', focus: 'left top' },
-    { id: 'PrimeCareAI', title: 'PrimeCare.AI', domain: 'primecareai.com.br', image: previewPrimeCare, position: 'top', focus: 'center 20%' },
-    { id: 'AutumnRunes', title: 'Autumn Runes', domain: 'autumn-runes.vercel.app', image: previewAutumnRunes, position: 'bottom', focus: 'left top' },
+    { id: 'MotorTributario', title: 'Motor Tributário Autumn', url: 'https://fiscal.autumnsoftwares.com', domain: 'fiscal.autumnsoftwares.com', image: previewMotorTributario, position: 'main', focus: 'left top' },
+    { id: 'PrimeCareAI', title: 'PrimeCare.AI', url: 'https://www.primecareai.com.br', domain: 'primecareai.com.br', image: previewPrimeCare, position: 'top', focus: 'center 20%' },
+    { id: 'AutumnRunes', title: 'Autumn Runes', url: 'https://autumn-runes.vercel.app', domain: 'autumn-runes.vercel.app', image: previewAutumnRunes, position: 'bottom', focus: 'left top' },
 ];
 
 // Folhas que caem pelo hero. Valores fixos (e não Math.random) para o HTML
@@ -137,12 +137,14 @@ export default function Hero() {
                 <div className={styles.showcase}>
                     <div className={styles.showcaseStage}>
                         {SHOWCASE.map((project, index) => (
-                            <Link
+                            <a
                                 key={project.id}
-                                href={`/portfolio#${project.id}`}
+                                href={project.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className={`${styles.shot} ${SHOT_POSITION_CLASS[project.position]}`}
                                 style={{ '--n': index }}
-                                aria-label={`Ver ${project.title} no portfólio`}
+                                aria-label={`Ver ${project.title} ao vivo (abre em nova guia)`}
                             >
                                 <div className={styles.frame}>
                                     <div className={styles.frameBar} aria-hidden="true">
@@ -163,7 +165,7 @@ export default function Hero() {
                                         />
                                     </div>
                                 </div>
-                            </Link>
+                            </a>
                         ))}
                     </div>
                     <Link href="/portfolio" className={styles.showcaseCaption}>

@@ -1,0 +1,246 @@
+/* Seção "A precisão do software sob demanda" da página inicial (components/Benefits.js) */
+
+.section {
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(80px, 10vw, 140px) clamp(20px, 6vw, 96px);
+}
+
+/* Manchas de cor desfocadas ao fundo, nos tons do outono */
+.glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(40% 50% at 90% 10%, color-mix(in srgb, #F2B544 14%, transparent), transparent 70%),
+        radial-gradient(35% 45% at 5% 90%, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 70%);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 32px 64px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background-image: linear-gradient(90deg, #F2B544, var(--color-primary));
+}
+
+.title {
+    margin-top: 18px;
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--color-text);
+    text-wrap: balance;
+}
+
+.accent {
+    font-style: italic;
+    color: var(--color-primary);
+}
+
+.subtitle {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
+}
+
+/* ---------- Cards ---------- */
+
+.grid {
+    margin-top: clamp(48px, 6vw, 72px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    border-radius: 20px;
+    background-color: var(--color-card-background);
+    border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+/* Brilho que acompanha o mouse (posição em --mx/--my, ver Benefits.js) */
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--color-primary) 14%, transparent), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Linha de destaque que se estende no topo ao passar o mouse */
+.card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 32px;
+    right: 32px;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background-image: linear-gradient(90deg, #F2B544, var(--color-primary));
+    transform: scaleX(0);
+    transition: transform 0.5s var(--ease-out);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+    box-shadow: 0 28px 50px -28px rgba(45, 25, 15, 0.35);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover::after {
+    transform: scaleX(1);
+}
+
+.cardTop {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.iconTile {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    font-size: 1.6rem;
+    color: #2A1A10;
+    background-image: linear-gradient(135deg, #F6C453 0%, #E8923F 55%, #E07A5F 100%);
+    box-shadow: 0 10px 24px -12px rgba(224, 122, 95, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.4s var(--ease-out);
+}
+
+.card:hover .iconTile {
+    transform: rotate(-6deg) scale(1.06);
+}
+
+.number {
+    font-family: var(--font-family-headings);
+    font-style: italic;
+    font-size: 2.75rem;
+    line-height: 1;
+    color: color-mix(in srgb, var(--color-text) 14%, transparent);
+    transition: color 0.4s ease;
+}
+
+.card:hover .number {
+    color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+
+.cardTitle {
+    margin-top: 28px;
+    font-size: 1.5rem;
+    color: var(--color-text);
+}
+
+.cardText {
+    margin-top: 12px;
+    line-height: 1.7;
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
+}
+
+/* margin-top: auto mantém as tags alinhadas na base dos 3 cards */
+.tags {
+    margin-top: auto;
+    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--color-text);
+    background-color: color-mix(in srgb, var(--color-primary) 9%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 1024px) {
+    .header {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .subtitle {
+        max-width: 560px;
+    }
+
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 640px;
+    }
+}
+
+@media (max-width: 768px) {
+    .card {
+        padding: 26px;
+    }
+
+    .cardTitle {
+        margin-top: 22px;
+    }
+}
+
+/* ---------- Acessibilidade: movimento reduzido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .card::before,
+    .card::after,
+    .iconTile,
+    .number {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}

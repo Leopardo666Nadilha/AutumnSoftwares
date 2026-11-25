@@ -1,13 +1,11 @@
 import Head from 'next/head';
 import useFadeIn from '../lib/useFadeIn';
 import Hero from '../components/Hero';
+import Benefits from '../components/Benefits';
 import PortfolioHighlights from '../components/PortfolioHighlights';
 import Link from 'next/link';
-import { PiCompass, PiClock, PiCode } from 'react-icons/pi';
 import { RiDoubleQuotesR } from 'react-icons/ri';
 import styles from '../styles/Home.module.css';
-import sections from '../styles/shared/sections.module.css';
-import typography from '../styles/shared/typography.module.css';
 import { SITE_URL } from '../lib/siteConfig';
 import portfolioPreview3 from '../public/portfolio-preview-3.jpg';
 import portfolioPreview4 from '../public/portfolio-preview-4.jpg';
@@ -50,31 +48,7 @@ export default function HomePage() {
             </Head>
             <Hero />
 
-            {/* Seção de destino para a rolagem */}
-            <section id="next-section" className={`${sections.nextSection} fade-in-section`}>
-                <div><h2 className={typography.titleSectionAbout}>A precisão do <strong className={typography.titleHeader}>Software sob demanda</strong></h2>
-                <p className={typography.subtitleSectionAbout}>
-                    Nosso processo é focado em transparência, excelência técnica e resultados reais.
-                </p>
-                </div>
-                <div className={sections.benefitsContainer}>
-                    <div className={sections.benefitItem}>
-                        <PiCompass className={sections.benefitIcon} aria-hidden="true" />
-                        <h3 className={sections.titleBenefits}>Maturidade técnica</h3>
-                        <p className={sections.textBenefits}>Antes da primeira linha de código, mergulhamos no seu negócio. Entendemos seu desafio para desenhar a arquitetura exata que sua operação precisa.</p>
-                    </div>
-                    <div className={sections.benefitItem}>
-                        <PiClock className={sections.benefitIcon} aria-hidden="true" />
-                        <h3 className={sections.titleBenefits}>Entrega pontual</h3>
-                        <p className={sections.textBenefits}>Prazos definidos e cumpridos. Como os ciclos do outono, nossas entregas são previsíveis e transparentes.</p>
-                    </div>
-                    <div className={sections.benefitItem}>
-                        <PiCode className={sections.benefitIcon} aria-hidden="true" />
-                        <h3 className={sections.titleBenefits}>Código limpo</h3>
-                        <p className={sections.textBenefits}>Cada linha de código é escrita pensando em manutenibilidade e performance a longo prazo.</p>
-                    </div>
-                </div>
-            </section>
+            <Benefits />
             <section className={`${styles.compromiseContainer} fade-in-section`}>
                 <div>
                     <h2 className={styles.titleSectionCompromise}>Como <strong className={styles.titleCompromise}>cultivamos</strong> seu software</h2>
