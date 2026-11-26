@@ -15,7 +15,8 @@ const inter = Inter({
 
 // Configuração da fonte para os títulos
 // Só o peso 400 é usado: o reset do globals.css faz os títulos herdarem o
-// peso do body. O itálico aparece nas citações da Home (.compromiseItem).
+// peso do body. O itálico aparece nos destaques dos títulos (Hero, Benefits
+// e Process) e nas citações das fases (components/Process.module.css).
 const merriweather = Merriweather({
     subsets: ['latin'],
     weight: ['400'],

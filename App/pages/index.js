@@ -2,9 +2,9 @@ import Head from 'next/head';
 import useFadeIn from '../lib/useFadeIn';
 import Hero from '../components/Hero';
 import Benefits from '../components/Benefits';
+import Process from '../components/Process';
 import PortfolioHighlights from '../components/PortfolioHighlights';
 import Link from 'next/link';
-import { RiDoubleQuotesR } from 'react-icons/ri';
 import styles from '../styles/Home.module.css';
 import { SITE_URL } from '../lib/siteConfig';
 import portfolioPreview3 from '../public/portfolio-preview-3.jpg';
@@ -49,25 +49,7 @@ export default function HomePage() {
             <Hero />
 
             <Benefits />
-            <section className={`${styles.compromiseContainer} fade-in-section`}>
-                <div>
-                    <h2 className={styles.titleSectionCompromise}>Como <strong className={styles.titleCompromise}>cultivamos</strong> seu software</h2>
-                </div>
-                <div className={styles.compromiseBanner}>
-                    <div className={styles.compromiseCard}>
-                        <RiDoubleQuotesR className={styles.compromiseQuoteIcon} aria-hidden="true" />
-                        <h3 className={styles.compromiseItem}>"Iniciamos com uma imersão profunda no seu desafio. Não pulamos para o código antes de mapear a estratégia e a arquitetura ideal para o seu sucesso."</h3>
-                        <p className={styles.compromisePhase}>Fase 1: Estratégia e Descoberta</p>
-                        <p className={styles.compromiseDescription}>O alicerce de todo projeto.</p>
-                    </div>
-                    <div className={styles.compromiseCard}>
-                        <RiDoubleQuotesR className={styles.compromiseQuoteIcon} aria-hidden="true" />
-                        <h3 className={styles.compromiseItem}>"Desenvolvimento ágil com ciclos curtos e entregas previsíveis. Você vê o progresso, valida as etapas e tem total visibilidade do produto do início ao fim."</h3>
-                        <p className={styles.compromisePhase}>Fase 2: Desenvolvimento e Colaboração</p>
-                        <p className={styles.compromiseDescription}>Transparência e qualidade em primeiro lugar.</p>
-                    </div>
-                </div>
-            </section>
+            <Process />
             <PortfolioHighlights projects={portfolioData} />
             <section className={`${styles.serviceOffer} fade-in-section`}>
                 <h2 className={styles.titleSectionOffer}>Pronto para tirar o seu projeto do papel?</h2>

@@ -30,7 +30,6 @@
     --color-accent: #5A6349;            /* Verde "Oliva" (Para detalhes ou subtítulos) */
     --color-button-background: #2D3748; /* Fundo escuro para botões secundários */
     --color-button-text: #FAF8F5;       /* Texto claro para botões secundários */
-    --color-text-compromise: #D95F43;   /* Mesma cor primária, porém sem alterar com a mudança de light e dark mode*/
     --color-card-background: #FAF8F5;   /* Cor de fundo para os cards no modo claro */
     --color-footer: #5A6349;            /* Cor de fundo para o footer */
     --color-title-footer: #E07A5F;      /* Mesma terracota brilhante do dark mode para o footer*/
@@ -106,7 +105,11 @@ body {
     font-family: var(--font-family-body);
     transition: background-color 0.3s ease, color 0.3s ease;
     color: var(--color-text);
+    /* clip corta o excesso lateral sem tornar o body um contêiner de
+       rolagem, o que travaria animações por rolagem com view() (ex: as
+       colinas de components/Process). hidden fica de fallback. */
     overflow-x: hidden;
+    overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {

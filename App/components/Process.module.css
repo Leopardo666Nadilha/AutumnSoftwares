@@ -1,0 +1,500 @@
+/* Seção "Como cultivamos seu software" da página inicial (components/Process.js) */
+
+.section {
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Cores da paisagem: entardecer de outono no tema claro... */
+    --sky: linear-gradient(180deg, #B24C2B 0%, #C55F30 45%, #D77838 100%);
+    --hill-back: #BF552F;
+    --hill-mid: #6F7536;
+    --hill-front: #4C5A2C;
+    --sun: #F3A548;
+    --star: #FBE3A1;
+    --on-sky: #FFF7EC;
+    --on-sky-accent: #FAD58A;
+    --leaf-light: #F6B457;
+    --leaf-dark: #E0693A;
+    --sprig: #E59B5A;
+    --card-border: color-mix(in srgb, #FFFFFF 50%, transparent);
+
+    position: relative;
+    isolation: isolate;
+    /* clip (e não hidden): hidden tornaria a seção um contêiner de rolagem
+       e travaria o parallax das colinas, que usa view() */
+    overflow: hidden;
+    overflow: clip;
+    padding: clamp(80px, 10vw, 130px) clamp(20px, 6vw, 96px) clamp(150px, 18vw, 240px);
+    background: var(--sky);
+}
+
+/* ...e noite de outono no tema escuro (o sol vira lua) */
+:global(.dark) .section {
+    --sky: linear-gradient(180deg, #211714 0%, #33201A 50%, #4D2B20 100%);
+    --hill-back: #5A3122;
+    --hill-mid: #3D4327;
+    --hill-front: #2B321D;
+    --sun: #E9D9B4;
+    --star: #F4E4BC;
+    --leaf-light: #D9944A;
+    --leaf-dark: #B8532F;
+    --sprig: #B87A48;
+    --card-border: color-mix(in srgb, #FFFFFF 10%, transparent);
+}
+
+/* ---------- Paisagem de fundo ---------- */
+
+.scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.sun {
+    position: absolute;
+    top: clamp(24px, 7%, 64px);
+    left: clamp(16px, 6%, 96px);
+    width: clamp(44px, 6vw, 84px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 36%, color-mix(in srgb, var(--sun) 60%, #FFFFFF), var(--sun) 70%);
+}
+
+/* Halo que "respira" em volta do sol (só transform/opacity, sem repintar) */
+.sun::before {
+    content: '';
+    position: absolute;
+    inset: -70%;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--sun) 45%, transparent) 0%, transparent 65%);
+    animation: breathe 6s ease-in-out infinite;
+}
+
+.star {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--size);
+    aspect-ratio: 1;
+    background-color: var(--star);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    opacity: 0.4;
+    animation: twinkle 4s ease-in-out var(--delay) infinite;
+}
+
+.hills {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(200px, 30vw, 400px);
+}
+
+/* overflow: visible deixa a "saia" do caminho (abaixo do viewBox, ver
+   Process.js) aparecer quando a colina desce; o que passa da base da
+   seção é recortado pelo overflow dela. */
+.hill {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* --shift: quanto a camada começa abaixo da posição final, em % da altura
+   das colinas. A mais próxima desce mais, e por isso sobe mais rápido. */
+.hillBack {
+    fill: var(--hill-back);
+    --shift: 12%;
+}
+
+.hillMid {
+    fill: var(--hill-mid);
+    --shift: 26%;
+}
+
+.hillFront {
+    fill: var(--hill-front);
+    --shift: 42%;
+}
+
+.maple,
+.sprig {
+    position: absolute;
+    bottom: 0;
+    transform-origin: 50% 100%;
+    animation: sway 7s ease-in-out infinite;
+}
+
+.mapleBody {
+    fill: var(--leaf-dark);
+    stroke: var(--leaf-dark);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.mapleVein {
+    fill: none;
+    stroke: var(--leaf-light);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    opacity: 0.85;
+}
+
+.mapleLeft {
+    left: -1%;
+    bottom: -4%;
+    width: clamp(110px, 15vw, 210px);
+    rotate: -18deg;
+}
+
+.mapleRight {
+    right: 5%;
+    bottom: -3%;
+    width: clamp(90px, 12vw, 170px);
+    rotate: 12deg;
+    animation-delay: -2.5s;
+}
+
+.mapleRightSmall {
+    right: -1%;
+    bottom: 2%;
+    width: clamp(70px, 9vw, 130px);
+    rotate: 34deg;
+    animation-duration: 8.5s;
+    animation-delay: -4s;
+}
+
+/* Folha mais clara para dar profundidade entre as três */
+.mapleRightSmall .mapleBody {
+    fill: var(--leaf-light);
+    stroke: var(--leaf-light);
+}
+
+.mapleRightSmall .mapleVein {
+    stroke: var(--leaf-dark);
+    opacity: 0.5;
+}
+
+.sprigStem {
+    fill: none;
+    stroke: var(--sprig);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+}
+
+.sprigLeaf,
+.sprigBud {
+    fill: var(--sprig);
+}
+
+.sprig {
+    width: clamp(34px, 4vw, 56px);
+    animation-duration: 5.5s;
+}
+
+.sprigLeft {
+    left: clamp(70px, 11vw, 190px);
+    animation-delay: -1.5s;
+}
+
+.sprigRight {
+    right: clamp(120px, 17vw, 300px);
+    rotate: -8deg;
+    animation-delay: -3s;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--on-sky-accent);
+}
+
+.eyebrow::before,
+.eyebrow::after {
+    content: '';
+    width: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: currentColor;
+    opacity: 0.7;
+}
+
+.title {
+    margin-top: 18px;
+    font-size: clamp(2rem, 3.8vw, 3.4rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--on-sky);
+    text-wrap: balance;
+    text-shadow: 0 2px 18px rgba(60, 20, 5, 0.25);
+}
+
+.accent {
+    font-style: italic;
+    color: var(--on-sky-accent);
+}
+
+.subtitle {
+    margin-top: 16px;
+    max-width: 560px;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: color-mix(in srgb, var(--on-sky) 92%, transparent);
+}
+
+/* ---------- Fases ---------- */
+
+.steps {
+    --gap: clamp(32px, 6vw, 88px);
+
+    position: relative;
+    margin-top: clamp(48px, 6vw, 72px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+/* Trilha tracejada ligando a Fase 1 à Fase 2, com os traços "fluindo" */
+.steps::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(50% - var(--gap) / 2);
+    width: var(--gap);
+    height: 2px;
+    background-image: repeating-linear-gradient(90deg, var(--on-sky) 0 6px, transparent 6px 12px);
+    background-size: 12px 2px;
+    opacity: 0.75;
+    animation: flow 1.2s linear infinite;
+}
+
+.steps::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    translate: -50% -50%;
+    background-color: var(--on-sky-accent);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--on-sky-accent) 25%, transparent);
+}
+
+.card {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(28px, 3vw, 40px);
+    border-radius: 22px;
+    background-color: color-mix(in srgb, var(--color-card-background) 90%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 30px 60px -32px rgba(40, 18, 8, 0.55);
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--color-primary) 55%, transparent);
+    box-shadow: 0 40px 70px -32px rgba(40, 18, 8, 0.65);
+}
+
+.cardHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.phase {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2A1A10;
+    background-image: linear-gradient(135deg, #F6C453 0%, #E8923F 55%, #E07A5F 100%);
+}
+
+.quoteIcon {
+    font-size: 2.6rem;
+    color: color-mix(in srgb, var(--color-primary) 30%, transparent);
+    transition: color 0.4s ease, transform 0.4s var(--ease-out);
+}
+
+.card:hover .quoteIcon {
+    color: var(--color-primary);
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.cardTitle {
+    margin-top: 24px;
+    font-size: 1.5rem;
+    color: var(--color-text);
+}
+
+.quote {
+    margin-top: 14px;
+    font-family: var(--font-family-headings);
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: color-mix(in srgb, var(--color-text) 85%, transparent);
+}
+
+/* margin-top: auto mantém a nota alinhada na base dos 2 cards */
+.note {
+    margin-top: auto;
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.noteIcon {
+    flex-shrink: 0;
+    font-size: 1.3rem;
+    color: var(--color-accent);
+}
+
+/* ---------- Animações ---------- */
+
+@keyframes breathe {
+    0%, 100% {
+        opacity: 0.7;
+        transform: scale(0.9);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.35;
+        scale: 0.75;
+    }
+    50% {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes sway {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(4deg);
+    }
+}
+
+@keyframes flow {
+    to {
+        background-position: 12px 0;
+    }
+}
+
+/* Parallax: as colinas "crescem" desde que começam a entrar na tela até
+   chegarem ao meio dela, cada camada numa velocidade. Sem suporte, ficam
+   paradas na posição final. */
+@supports (animation-timeline: view()) {
+    .hill {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 50%;
+    }
+
+    @keyframes rise {
+        from {
+            translate: 0 var(--shift);
+        }
+        to {
+            translate: 0 0;
+        }
+    }
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 860px) {
+    .steps {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 560px;
+        margin-inline: auto;
+    }
+
+    .steps::before,
+    .steps::after {
+        display: none;
+    }
+
+    .sprigRight {
+        right: 30%;
+    }
+
+    /* Colinas mais baixas: assentam assim que aparecem por inteiro, senão
+       ainda estariam subindo quando a seção termina de passar */
+    .hill {
+        animation-range: entry 0% entry 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .cardTitle {
+        font-size: 1.35rem;
+    }
+}
+
+/* ---------- Acessibilidade: movimento reduzido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .sun::before,
+    .star,
+    .maple,
+    .sprig,
+    .hill,
+    .steps::before {
+        animation: none;
+    }
+
+    .star {
+        opacity: 0.8;
+    }
+
+    .card,
+    .quoteIcon {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
