@@ -18,8 +18,9 @@
   CSS Modules ao lado de cada componente/página:
     - components/*.module.css
     - styles/*.module.css (uma página cada)
-    - styles/shared/*.module.css (átomos usados por 2+ páginas: tipografia
-      e o padrão "seção com cards de benefício")
+    - styles/shared/*.module.css (átomos usados em 2+ lugares: tipografia,
+      o padrão "seção com cards de benefício" e o cabeçalho das seções
+      da página inicial)
 */
 
 :root {

@@ -1,146 +1,541 @@
-.grid {
+/* Seção "Projetos de destaque" da página inicial (components/PortfolioHighlights.js) */
+
+.section {
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    padding: clamp(80px, 10vw, 140px) clamp(20px, 6vw, 96px);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ---------- Cabeçalho ---------- */
+/* Selo, título e subtítulo vêm de styles/shared/sectionHeading.module.css */
+
+.header {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 32px 64px;
 }
 
-/* Camada de ENTRADA (stagger reveal). Só cuida de opacity/translateY,
-   com o delay incremental por card. Não mexe em rotação — isso fica
-   isolado em .tilt, senão o delay do stagger vaza pro tilt do mouse
-   e cada card responde num tempo diferente. */
-.card {
-    opacity: 0;
-    transform: translateY(40px);
-    transition:
-        opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
-        transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
-    border-radius: 20px;
-    overflow: hidden;
-    background: color-mix(in srgb, var(--color-background) 95%, #000 5%);
+/* ---------- Lista + palco ---------- */
+
+.body {
+    margin-top: clamp(48px, 6vw, 72px);
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+}
+
+/* Lista de projetos com o link para o portfólio completo logo abaixo */
+.listColumn {
     display: flex;
     flex-direction: column;
-    will-change: opacity, transform;
-    perspective: 900px;
+    align-items: flex-start;
+    gap: 24px;
 }
 
-.isVisible {
-    opacity: 1;
-    transform: translateY(0);
+.allLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    border: 1px solid color-mix(in srgb, var(--color-text) 22%, transparent);
+    transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
 
-/* Camada de TILT (segue o mouse). Transição curta e sem delay,
-   igual em todos os cards, independente do índice/stagger. */
-.tilt {
-    --rotate-x: 0deg;
-    --rotate-y: 0deg;
-    flex: 1;
+.allLink:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    background-color: color-mix(in srgb, var(--color-primary) 6%, transparent);
+}
+
+.allLinkIcon {
+    transition: translate 0.3s var(--ease-out);
+}
+
+.allLink:hover .allLinkIcon {
+    translate: 4px 0;
+}
+
+.list {
+    align-self: stretch;
     display: flex;
     flex-direction: column;
-    transform-style: preserve-3d;
-    transform: rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
-    transition: transform 150ms ease-out;
-    will-change: transform;
+    gap: 8px;
 }
 
-.imageWrapper {
+.item {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+    border: 1px solid transparent;
+    transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-.image {
-    object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+.item:not(.itemActive):hover {
+    background-color: color-mix(in srgb, var(--color-text) 4%, transparent);
 }
 
-.card:hover .image {
-    transform: scale(1.08);
+.itemActive {
+    background-color: var(--color-card-background);
+    border-color: color-mix(in srgb, var(--color-text) 10%, transparent);
+    box-shadow: 0 28px 50px -32px rgba(45, 25, 15, 0.4);
 }
 
-.shine {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.25) 50%, transparent 60%);
-    transform: translateX(-120%);
-    transition: transform 0.7s ease;
-    pointer-events: none;
+.trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 24px;
+    background: none;
+    border: 0;
+    border-radius: 18px;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
 }
 
-.card:hover .shine {
-    transform: translateX(120%);
+.trigger:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
 }
 
-.content {
-    padding: 1.75rem;
+.number {
+    font-family: var(--font-family-headings);
+    font-style: italic;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: color-mix(in srgb, var(--color-text) 28%, transparent);
+    transition: color 0.4s ease;
+}
+
+.itemActive .number {
+    color: var(--color-primary);
+}
+
+.triggerText {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    flex: 1;
+    gap: 4px;
 }
 
-.title {
-    font-size: 1.35rem;
+.name {
+    font-family: var(--font-family-headings);
+    font-size: 1.3rem;
     color: var(--color-text);
-    transition: color 0.3s ease;
 }
 
-.card:hover .title {
+.category {
+    font-size: 0.88rem;
+    color: color-mix(in srgb, var(--color-text) 65%, transparent);
+}
+
+.caret {
+    flex-shrink: 0;
+    font-size: 1.15rem;
+    color: color-mix(in srgb, var(--color-text) 40%, transparent);
+    transition: rotate 0.4s var(--ease-out), color 0.4s ease, translate 0.3s var(--ease-out);
+}
+
+.item:not(.itemActive) .trigger:hover .caret {
+    translate: 4px 0;
+}
+
+.itemActive .caret {
+    rotate: 90deg;
     color: var(--color-primary);
+}
+
+/* Painel em acordeão: grid-template-rows de 0fr para 1fr anima a altura
+   até o tamanho do conteúdo, sem precisar medir em JS */
+.panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s var(--ease-out);
+}
+
+.itemActive .panel {
+    grid-template-rows: 1fr;
+}
+
+.panelInner {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 24px 0 calc(24px + 1.5rem + 18px);
+}
+
+.panelInner > * {
+    opacity: 0;
+    translate: 0 8px;
+    transition: opacity 0.3s ease, translate 0.4s var(--ease-out);
+}
+
+.itemActive .panelInner > * {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0.15s;
 }
 
 .description {
-    color: var(--color-text);
-    opacity: 0.85;
-    flex: 1;
+    line-height: 1.7;
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
 }
 
-.button {
+.tags {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--color-text);
+    background-color: color-mix(in srgb, var(--color-primary) 9%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    padding: 20px 0 26px;
+}
+
+.primaryAction {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    align-self: flex-start;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 999px;
     font-weight: 600;
+    font-size: 0.92rem;
+    color: #2A1A10;
+    background-image: linear-gradient(135deg, #F6C453 0%, #E8923F 55%, #E07A5F 100%);
+    box-shadow: 0 10px 24px -14px rgba(224, 122, 95, 0.9);
+    transition: translate 0.3s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.primaryAction:hover {
+    translate: 0 -2px;
+    box-shadow: 0 16px 30px -14px rgba(224, 122, 95, 0.95);
+}
+
+.secondaryAction {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--color-text);
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: color 0.3s ease, background-size 0.4s var(--ease-out);
+}
+
+.secondaryAction:hover {
     color: var(--color-primary);
-    text-decoration: none;
+    background-size: 100% 1px;
 }
 
-.arrow {
-    display: inline-block;
-    transition: transform 0.3s ease;
+/* Barra de progresso da troca automática (ver AUTOPLAY_MS no JS). Pausa
+   fora da tela, com o mouse sobre o projeto ativo ou sobre a janela, e
+   com o foco do teclado dentro do projeto ativo. */
+.progress {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background-image: linear-gradient(90deg, #F2B544, var(--color-primary));
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: progress var(--duration) linear forwards;
 }
 
-.button:hover .arrow {
-    transform: translateX(6px);
+.section[data-playing='false'] .progress,
+.itemActive:hover .progress,
+.itemActive:focus-within .progress,
+.body:has(.stage:hover) .progress {
+    animation-play-state: paused;
 }
 
-.portfolioCta {
-    background-color: var(--color-primary);
-    color: var(--color-text-title);
-    padding: 15px 35px;
-    border-radius: 8px;
-    font-weight: 700;
-    transition: transform 0.2s ease, filter 0.2s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    margin-top: 40px;
+/* ---------- Palco com a tela do projeto ---------- */
+
+.stage {
+    --rx: 0deg;
+    --ry: 0deg;
+
+    position: relative;
+    isolation: isolate;
+    perspective: 1400px;
 }
 
-.portfolioCta:hover {
-    transform: scale(1.05);
+/* Grade de pontos atrás da janela, sumindo nas bordas */
+.dots {
+    position: absolute;
+    inset: -12% -8%;
+    z-index: -2;
+    background-image: radial-gradient(color-mix(in srgb, var(--color-text) 22%, transparent) 1px, transparent 1.5px);
+    background-size: 18px 18px;
+    mask-image: radial-gradient(closest-side, #000 30%, transparent);
 }
 
-@media (prefers-reduced-motion: reduce) {
+.glow {
+    position: absolute;
+    inset: 10% 4% -4%;
+    z-index: -1;
+    border-radius: 50%;
+    background:
+        radial-gradient(50% 50% at 30% 35%, color-mix(in srgb, #F2B544 55%, transparent), transparent),
+        radial-gradient(50% 50% at 72% 65%, color-mix(in srgb, var(--color-primary) 50%, transparent), transparent);
+    filter: blur(48px);
+    opacity: 0.5;
+    animation: glowDrift 12s ease-in-out infinite alternate;
+}
 
-    .card,
-    .tilt,
-    .image,
-    .shine,
-    .arrow {
-        transition: none !important;
+.frame {
+    display: block;
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: #14100D;
+    border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+    box-shadow:
+        0 40px 80px -36px rgba(40, 18, 8, 0.55),
+        0 16px 32px -20px rgba(40, 18, 8, 0.35);
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.frame:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+    box-shadow:
+        0 50px 90px -36px rgba(40, 18, 8, 0.65),
+        0 16px 32px -20px rgba(40, 18, 8, 0.35);
+}
+
+.frame:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+.frameBar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background-color: rgba(38, 30, 25, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.frameDots {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.frameDots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.frameDots span:first-child {
+    background-color: #E07A5F;
+}
+
+/* key no JS remonta o endereço a cada troca e reinicia esta animação */
+.frameUrl {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    color: rgba(245, 239, 232, 0.65);
+    background-color: rgba(255, 255, 255, 0.06);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    animation: urlIn 0.5s var(--ease-out);
+}
+
+.frameScreen {
+    position: relative;
+    aspect-ratio: 16 / 10;
+}
+
+/* As três telas ficam empilhadas; a ativa aparece com fade e um leve zoom */
+.shot {
+    object-fit: cover;
+    opacity: 0;
+    scale: 1.06;
+    transition: opacity 0.7s ease, scale 1.2s var(--ease-out);
+}
+
+.shotActive {
+    opacity: 1;
+    scale: 1;
+}
+
+.liveBadge {
+    position: absolute;
+    top: -14px;
+    right: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text);
+    background-color: var(--color-card-background);
+    border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+    box-shadow: 0 12px 24px -14px rgba(40, 18, 8, 0.45);
+}
+
+.liveDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #3FAE6E;
+    animation: livePulse 2s ease-out infinite;
+}
+
+/* ---------- Animações ---------- */
+
+@keyframes progress {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes urlIn {
+    from {
+        opacity: 0;
+        translate: 0 4px;
+    }
+}
+
+@keyframes glowDrift {
+    from {
+        transform: translate(-3%, 2%) scale(0.95);
+    }
+    to {
+        transform: translate(3%, -2%) scale(1.05);
+    }
+}
+
+@keyframes livePulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(63, 174, 110, 0.55);
+    }
+    70%, 100% {
+        box-shadow: 0 0 0 8px rgba(63, 174, 110, 0);
+    }
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 1024px) {
+    .header {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .card,
-    .tilt {
-        opacity: 1;
+    .subtitle {
+        max-width: 560px;
+    }
+}
+
+/* Uma coluna: a janela vem antes da lista */
+@media (max-width: 900px) {
+    .body {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 640px;
+        margin-inline: auto;
+    }
+
+    .stage {
+        order: -1;
+        margin-bottom: 8px;
+    }
+
+    /* Sem troca automática em uma coluna: o acordeão abrindo sozinho
+       empurraria o texto que a pessoa está lendo (e não há hover para
+       pausar). Sem a barra, a animação não termina e nada troca. */
+    .progress {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .trigger {
+        gap: 14px;
+        padding: 18px;
+    }
+
+    .panelInner {
+        padding: 0 18px;
+    }
+
+    .progress {
+        left: 18px;
+        right: 18px;
+    }
+
+    .name {
+        font-size: 1.15rem;
+    }
+
+    .liveBadge {
+        right: 14px;
+    }
+}
+
+/* ---------- Acessibilidade: movimento reduzido ---------- */
+
+/* Sem a barra, a animação nunca termina e a troca automática não acontece */
+@media (prefers-reduced-motion: reduce) {
+    .progress {
+        display: none;
+    }
+
+    .glow,
+    .liveDot,
+    .frameUrl {
+        animation: none;
+    }
+
+    .frame {
         transform: none;
+    }
+
+    .item,
+    .caret,
+    .panel,
+    .panelInner > *,
+    .shot,
+    .frame,
+    .primaryAction,
+    .allLinkIcon {
+        transition: none;
     }
 }

@@ -1,4 +1,5 @@
 import { PiCompass, PiClock, PiCode } from 'react-icons/pi';
+import heading from '../styles/shared/sectionHeading.module.css';
 import styles from './Benefits.module.css';
 
 const BENEFITS = [
@@ -40,12 +41,12 @@ export default function Benefits() {
             <div className={styles.container}>
                 <header className={`${styles.header} fade-in-section`}>
                     <div>
-                        <p className={styles.eyebrow}>Por que a Autumn</p>
-                        <h2 id="benefits-title" className={styles.title}>
-                            A precisão do <em className={styles.accent}>software sob demanda</em>
+                        <p className={heading.eyebrow}>Por que a Autumn</p>
+                        <h2 id="benefits-title" className={heading.title}>
+                            A precisão do <em className={heading.accent}>software sob demanda</em>
                         </h2>
                     </div>
-                    <p className={styles.subtitle}>
+                    <p className={`${heading.subtitle} ${styles.subtitle}`}>
                         Nosso processo é focado em transparência, excelência técnica e resultados reais.
                     </p>
                 </header>

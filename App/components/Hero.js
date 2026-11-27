@@ -4,18 +4,7 @@ import { PiArrowRight, PiArrowUpRight, PiBrowser, PiDeviceMobile, PiGearSix } fr
 import ScrollDownIndicator from './ScrollDownIndicator';
 import styles from './Hero.module.css';
 import mainBg from '../public/main-bg.jpg';
-import previewPrimeCare from '../public/portfolio-preview-3.jpg';
-import previewMotorTributario from '../public/portfolio-preview-4.jpg';
-import previewAutumnRunes from '../public/portfolio-preview-5.jpg';
-
-// Telas de projetos reais exibidas à direita do texto. Cada janela leva ao
-// site do projeto (url) em nova guia. A posição de cada janela (position)
-// vem do CSS; focus é o object-position do recorte da imagem.
-const SHOWCASE = [
-    { id: 'MotorTributario', title: 'Motor Tributário Autumn', url: 'https://fiscal.autumnsoftwares.com', domain: 'fiscal.autumnsoftwares.com', image: previewMotorTributario, position: 'main', focus: 'left top' },
-    { id: 'PrimeCareAI', title: 'PrimeCare.AI', url: 'https://www.primecareai.com.br', domain: 'primecareai.com.br', image: previewPrimeCare, position: 'top', focus: 'center 20%' },
-    { id: 'AutumnRunes', title: 'Autumn Runes', url: 'https://autumn-runes.vercel.app', domain: 'autumn-runes.vercel.app', image: previewAutumnRunes, position: 'bottom', focus: 'left top' },
-];
+import { FEATURED_PROJECTS } from '../lib/featuredProjects';
 
 // Folhas que caem pelo hero. Valores fixos (e não Math.random) para o HTML
 // do servidor e do navegador serem idênticos na hidratação.
@@ -39,10 +28,13 @@ const SERVICES = [
     { icon: PiGearSix, label: 'Automações' },
 ];
 
+// Telas dos projetos em destaque exibidas à direita do texto; cada janela
+// leva ao site do projeto em nova guia. Aqui fica só a posição de cada
+// janela no palco: a grande ao centro e as duas menores nos cantos.
 const SHOT_POSITION_CLASS = {
-    main: styles.shotMain,
-    top: styles.shotTop,
-    bottom: styles.shotBottom,
+    MotorTributario: styles.shotMain,
+    PrimeCareAI: styles.shotTop,
+    AutumnRunes: styles.shotBottom,
 };
 
 // Cada palavra do título entra com um pequeno atraso (--i) em relação à anterior.
@@ -136,15 +128,15 @@ export default function Hero() {
 
                 <div className={styles.showcase}>
                     <div className={styles.showcaseStage}>
-                        {SHOWCASE.map((project, index) => (
+                        {FEATURED_PROJECTS.map((project, index) => (
                             <a
                                 key={project.id}
                                 href={project.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={`${styles.shot} ${SHOT_POSITION_CLASS[project.position]}`}
+                                className={`${styles.shot} ${SHOT_POSITION_CLASS[project.id]}`}
                                 style={{ '--n': index }}
-                                aria-label={`Ver ${project.title} ao vivo (abre em nova guia)`}
+                                aria-label={`Ver ${project.name} ao vivo (abre em nova guia)`}
                             >
                                 <div className={styles.frame}>
                                     <div className={styles.frameBar} aria-hidden="true">

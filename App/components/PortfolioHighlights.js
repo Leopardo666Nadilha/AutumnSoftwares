@@ -1,110 +1,196 @@
-import { useEffect, useRef } from 'react';
-import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { PiArrowRight, PiArrowUpRight, PiCaretRight } from 'react-icons/pi';
+import { FEATURED_PROJECTS } from '../lib/featuredProjects';
+import heading from '../styles/shared/sectionHeading.module.css';
 import styles from './PortfolioHighlights.module.css';
-import sections from '../styles/shared/sections.module.css';
-import typography from '../styles/shared/typography.module.css';
 
-function PortfolioCard({ project, index }) {
-    const cardRef = useRef(null);
-    const tiltRef = useRef(null);
+// Tempo que cada projeto fica em destaque antes de passar para o próximo.
+const AUTOPLAY_MS = 7000;
 
-    // Reveal de entrada (stagger): observa só o card, não interfere no tilt.
+export default function PortfolioHighlights() {
+    const [active, setActive] = useState(0);
+    const [autoplay, setAutoplay] = useState(true);
+    const [inView, setInView] = useState(false);
+    const sectionRef = useRef(null);
+    const stageRef = useRef(null);
+
+    // A troca automática só corre com a seção visível na tela.
     useEffect(() => {
-        const node = cardRef.current;
-        if (!node) return;
-
         const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    node.classList.add(styles.isVisible);
-                    observer.unobserve(node);
-                }
-            },
-            { threshold: 0.15 }
+            ([entry]) => setInView(entry.isIntersecting),
+            { threshold: 0.35 }
         );
-
-        observer.observe(node);
-        return () => observer.unobserve(node);
+        observer.observe(sectionRef.current);
+        return () => observer.disconnect();
     }, []);
 
-    // Tilt do mouse: roda numa camada própria (tiltRef), com sua própria
-    // transição rápida e sem delay — por isso não pode viver no mesmo nó
-    // nem na mesma propriedade CSS que a animação de entrada (stagger).
-    const handleMouseMove = (event) => {
-        const tilt = tiltRef.current;
-        if (!tilt) return;
+    const current = FEATURED_PROJECTS[active];
 
-        const rect = tilt.getBoundingClientRect();
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
-        const rotateX = ((y - rect.height / 2) / rect.height) * -6;
-        const rotateY = ((x - rect.width / 2) / rect.width) * 6;
+    const showNext = () => setActive((index) => (index + 1) % FEATURED_PROJECTS.length);
 
-        tilt.style.setProperty('--rotate-x', `${rotateX}deg`);
-        tilt.style.setProperty('--rotate-y', `${rotateY}deg`);
+    // Escolher um projeto encerra a troca automática.
+    const select = (index) => {
+        setActive(index);
+        setAutoplay(false);
     };
 
-    const handleMouseLeave = () => {
-        const tilt = tiltRef.current;
-        if (!tilt) return;
+    // Inclinação 3D da janela seguindo o mouse. Escreve direto nas variáveis
+    // CSS do palco para não re-renderizar o React a cada movimento.
+    const handleTilt = (event) => {
+        const stage = stageRef.current;
+        const rect = stage.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        stage.style.setProperty('--ry', `${x * 8}deg`);
+        stage.style.setProperty('--rx', `${y * -8}deg`);
+    };
 
-        tilt.style.setProperty('--rotate-x', '0deg');
-        tilt.style.setProperty('--rotate-y', '0deg');
+    const resetTilt = () => {
+        stageRef.current.style.setProperty('--rx', '0deg');
+        stageRef.current.style.setProperty('--ry', '0deg');
     };
 
     return (
-        <div
-            ref={cardRef}
-            className={styles.card}
-            style={{ '--delay': `${index * 120}ms` }}
+        <section
+            ref={sectionRef}
+            className={styles.section}
+            data-playing={autoplay && inView}
+            aria-labelledby="highlights-title"
         >
-            <div
-                ref={tiltRef}
-                className={styles.tilt}
-                onMouseMove={handleMouseMove}
-                onMouseLeave={handleMouseLeave}
-            >
-                <div className={styles.imageWrapper}>
-                    <Image
-                        src={project.image}
-                        alt={project.title}
-                        className={styles.image}
-                        placeholder="blur"
-                        fill
-                        sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
-                    />
-                    <span className={styles.shine} />
-                </div>
-                <div className={styles.content}>
-                    <h3 className={styles.title}>{project.title}</h3>
-                    <p className={styles.description}>{project.description}</p>
-                    <Link href={`/portfolio#${project.id}`} className={styles.button}>
-                        Ver detalhes <span className={styles.arrow} aria-hidden="true">→</span>
-                    </Link>
-                </div>
-            </div>
-        </div>
-    );
-}
+            <div className={styles.container}>
+                <header className={`${styles.header} fade-in-section`}>
+                    <div>
+                        <p className={heading.eyebrow}>Portfólio</p>
+                        <h2 id="highlights-title" className={heading.title}>
+                            Projetos de <em className={heading.accent}>destaque</em>
+                        </h2>
+                    </div>
+                    <p className={`${heading.subtitle} ${styles.subtitle}`}>
+                        Estes são alguns dos projetos que cultivamos com dedicação e excelência.
+                    </p>
+                </header>
 
-export default function PortfolioHighlights({ projects }) {
-    return (
-        <section className={`${sections.nextSection} fade-in-section`}>
-            <div>
-                <h2 className={typography.titleSectionAbout}>
-                    Projetos de <strong className={typography.titleHeader}>Destaque</strong>
-                </h2>
-                <p className={typography.subtitleSectionAbout}>
-                    Estes são alguns dos projetos que cultivamos com dedicação e excelência.
-                </p>
+                <div className={`${styles.body} fade-in-section`}>
+                    <div className={styles.listColumn}>
+                        <ol className={styles.list}>
+                            {FEATURED_PROJECTS.map((project, index) => {
+                                const isActive = index === active;
+                                const panelId = `highlight-${project.id}`;
+
+                                return (
+                                    <li key={project.id} className={`${styles.item} ${isActive ? styles.itemActive : ''}`}>
+                                        <button
+                                            type="button"
+                                            className={styles.trigger}
+                                            aria-expanded={isActive}
+                                            aria-controls={panelId}
+                                            onClick={() => select(index)}
+                                        >
+                                            <span className={styles.number} aria-hidden="true">
+                                                {String(index + 1).padStart(2, '0')}
+                                            </span>
+                                            <span className={styles.triggerText}>
+                                                <span className={styles.name}>{project.name}</span>
+                                                <span className={styles.category}>{project.category}</span>
+                                            </span>
+                                            <PiCaretRight className={styles.caret} aria-hidden="true" />
+                                        </button>
+
+                                        {/* inert tira os links do painel fechado da ordem do Tab */}
+                                        <div id={panelId} className={styles.panel} inert={!isActive}>
+                                            <div className={styles.panelInner}>
+                                                <p className={styles.description}>{project.description}</p>
+                                                <ul className={styles.tags}>
+                                                    {project.tags.map((tag) => (
+                                                        <li key={tag} className={styles.tag}>{tag}</li>
+                                                    ))}
+                                                </ul>
+                                                <div className={styles.actions}>
+                                                    <a
+                                                        href={project.url}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className={styles.primaryAction}
+                                                        aria-label={`Ver o site do ${project.name} (abre em nova guia)`}
+                                                    >
+                                                        Ver site
+                                                        <PiArrowUpRight aria-hidden="true" />
+                                                    </a>
+                                                    <Link href={`/portfolio#${project.id}`} className={styles.secondaryAction}>
+                                                        Detalhes no portfólio
+                                                    </Link>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* Barra de progresso da troca automática: quando a
+                                            animação CSS termina, passa para o próximo projeto */}
+                                        {autoplay && isActive && (
+                                            <span
+                                                className={styles.progress}
+                                                style={{ '--duration': `${AUTOPLAY_MS}ms` }}
+                                                onAnimationEnd={showNext}
+                                                aria-hidden="true"
+                                            />
+                                        )}
+                                    </li>
+                                );
+                            })}
+                        </ol>
+
+                        <Link href="/portfolio" className={styles.allLink}>
+                            Ver portfólio completo
+                            <PiArrowRight className={styles.allLinkIcon} aria-hidden="true" />
+                        </Link>
+                    </div>
+
+                    <div
+                        ref={stageRef}
+                        className={styles.stage}
+                        onMouseMove={handleTilt}
+                        onMouseLeave={resetTilt}
+                    >
+                        <div className={styles.dots} aria-hidden="true" />
+                        <div className={styles.glow} aria-hidden="true" />
+
+                        <a
+                            href={current.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.frame}
+                            aria-label={`Abrir o site do ${current.name} (abre em nova guia)`}
+                        >
+                            <div className={styles.frameBar} aria-hidden="true">
+                                <span className={styles.frameDots}>
+                                    <span /><span /><span />
+                                </span>
+                                <span key={current.id} className={styles.frameUrl}>{current.domain}</span>
+                            </div>
+                            <div className={styles.frameScreen}>
+                                {FEATURED_PROJECTS.map((project, index) => (
+                                    <Image
+                                        key={project.id}
+                                        src={project.image}
+                                        alt=""
+                                        fill
+                                        placeholder="blur"
+                                        sizes="(max-width: 900px) 92vw, 640px"
+                                        className={`${styles.shot} ${index === active ? styles.shotActive : ''}`}
+                                        style={{ objectPosition: project.focus }}
+                                    />
+                                ))}
+                            </div>
+                        </a>
+
+                        <span className={styles.liveBadge} aria-hidden="true">
+                            <span className={styles.liveDot} />
+                            Projeto no ar
+                        </span>
+                    </div>
+                </div>
             </div>
-            <div className={styles.grid}>
-                {projects.map((project, index) => (
-                    <PortfolioCard key={project.id} project={project} index={index} />
-                ))}
-            </div>
-            <Link href="/portfolio" className={styles.portfolioCta}>Ver portfólio completo</Link>
         </section>
     );
 }
