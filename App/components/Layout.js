@@ -1,11 +1,12 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import ThemeToggleButton from './ThemeToggleButton';
-import { FaEnvelope, FaWhatsapp, FaMapMarkerAlt } from 'react-icons/fa';
+import { PiArrowRight, PiArrowUp, PiArrowUpRight, PiEnvelopeSimple, PiMapPin, PiWhatsappLogo } from 'react-icons/pi';
 import { useRouter } from 'next/router';
 import styles from './Layout.module.css';
 import typography from '../styles/shared/typography.module.css';
-import { SITE_NAME, DEFAULT_OG_IMAGE, STRUCTURED_DATA } from '../lib/siteConfig';
+import { SITE_NAME, DEFAULT_OG_IMAGE, STRUCTURED_DATA, CONTACT } from '../lib/siteConfig';
+import { FEATURED_PROJECTS } from '../lib/featuredProjects';
 
 const NAV_LINKS = [
     { href: '/', label: 'Início' },
@@ -53,35 +54,104 @@ const Header = () => {
     );
 };
 
+const FOOTER_LINKS = [
+    { href: '/', label: 'Início' },
+    { href: '/sobre', label: 'Sobre nós' },
+    { href: '/portfolio', label: 'Portfólio' },
+    { href: '/solicitacao', label: 'Solicitar projeto' },
+];
+
+const CONTACT_LINKS = [
+    { href: CONTACT.whatsappUrl, label: CONTACT.phone, icon: PiWhatsappLogo, external: true, ariaLabel: `WhatsApp: ${CONTACT.phone} (abre em nova guia)` },
+    { href: `mailto:${CONTACT.email}`, label: CONTACT.email, icon: PiEnvelopeSimple },
+    { href: CONTACT.mapsUrl, label: CONTACT.location, icon: PiMapPin, external: true, ariaLabel: `${CONTACT.location}: ver no mapa (abre em nova guia)` },
+];
+
+// O html já tem scroll-behavior: smooth (globals.css)
+const scrollToTop = () => window.scrollTo({ top: 0 });
+
 const Footer = () => {
     return (
-        <footer className={styles.mainFooter}>
-            <div className={styles.footerContainer}>
-                <div className={styles.footerColumn}>
-                    <Link href="/" className={styles.titleFull}><strong className={styles.footerBrandHeader}>Autumn</strong> Softwares</Link>
-                    <p id='footer_text'>Amadurecendo ideias em software sob demanda. Transformamos seus desafios de negócio em soluções digitais robustas.</p>
+        <footer className={styles.footer}>
+            <div className={styles.footerInner}>
+                <div className={styles.footerTop}>
+                    <div className={styles.footerBrand}>
+                        <Link href="/" className={styles.footerLogo}>
+                            <strong>Autumn</strong> Softwares
+                        </Link>
+                        <p className={styles.footerTagline}>
+                            Amadurecendo ideias em software sob demanda. Transformamos seus desafios de negócio em soluções digitais robustas.
+                        </p>
+                        <Link href="/solicitacao" className={styles.footerCta}>
+                            Solicitar projeto
+                            <PiArrowRight aria-hidden="true" />
+                        </Link>
+                    </div>
+
+                    <nav className={styles.footerNav} aria-label="Rodapé">
+                        <div className={styles.footerColumn}>
+                            <h2 className={styles.footerHeading}>Navegação</h2>
+                            <ul className={styles.footerList}>
+                                {FOOTER_LINKS.map(({ href, label }) => (
+                                    <li key={href}>
+                                        <Link href={href} className={styles.footerLink}>{label}</Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div className={styles.footerColumn}>
+                            <h2 className={styles.footerHeading}>Projetos</h2>
+                            <ul className={styles.footerList}>
+                                {FEATURED_PROJECTS.map(({ id, name, shortName, url }) => (
+                                    <li key={id}>
+                                        <a
+                                            href={url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className={`${styles.footerLink} ${styles.projectLink}`}
+                                            aria-label={`${name} (abre em nova guia)`}
+                                        >
+                                            {shortName ?? name}
+                                            <PiArrowUpRight className={styles.externalIcon} aria-hidden="true" />
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div className={styles.footerColumn}>
+                            <h2 className={styles.footerHeading}>Contato</h2>
+                            <ul className={styles.footerList}>
+                                {CONTACT_LINKS.map(({ href, label, icon: Icon, external, ariaLabel }) => (
+                                    <li key={href}>
+                                        <a
+                                            href={href}
+                                            className={styles.footerLink}
+                                            {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+                                            aria-label={ariaLabel}
+                                        >
+                                            <span className={styles.contactIcon} aria-hidden="true"><Icon /></span>
+                                            {label}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </nav>
                 </div>
 
-                <div className={styles.footerColumn}>
-                    <h3 className={styles.footerHeading}>Links Rápidos</h3>
-                    <ul className={styles.footerLinks}>
-                        <li><Link href="/">Início</Link></li>
-                        <li><Link href="/sobre">Sobre nós</Link></li>
-                        <li><Link href="/portfolio">Portfólio</Link></li>
-                        <li><Link href="/solicitacao">Solicitar Projeto</Link></li>
-                    </ul>
-                </div>
+                {/* Assinatura gigante que sobe com a rolagem (ver .wordmark) */}
+                <p className={styles.wordmark} aria-hidden="true">Autumn</p>
 
-                <div className={styles.footerColumn}>
-                    <h3 className={styles.footerHeading}>Contato</h3>
-                    <ul className={styles.footerContact}>
-                        <li><a href="https://wa.me/5547991739602" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp: (47) 99173-9602 (abre em nova guia)"><FaWhatsapp aria-hidden="true" /> (47) 99173-9602</a></li>
-                        <li><a href="mailto:softwares.autumn@gmail.com"><FaEnvelope aria-hidden="true" /> softwares.autumn@gmail.com</a></li>
-                        <li><a href="https://maps.google.com/?q=Papanduva/SC" target="_blank" rel="noopener noreferrer" aria-label="Ver localização no mapa (abre em nova guia)"><FaMapMarkerAlt aria-hidden="true" /> Papanduva/SC - Brasil</a></li>
-                    </ul>
+                <div className={styles.footerBottom}>
+                    <p>© {new Date().getFullYear()} Autumn Softwares. Todos os direitos reservados.</p>
+                    <button type="button" className={styles.backToTop} onClick={scrollToTop}>
+                        Voltar ao topo
+                        <PiArrowUp aria-hidden="true" />
+                    </button>
                 </div>
             </div>
-            <p className={styles.copyright}>© {new Date().getFullYear()} Autumn Softwares. Todos os direitos reservados.</p>
         </footer>
     );
 };

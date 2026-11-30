@@ -109,81 +109,6 @@
     transform: scale(1.05);
 }
 
-.mainFooter {
-    padding: 60px 40px;
-    background-color: var(--color-footer);
-    color: var(--color-button-text);
-    border-top: 1px solid color-mix(in srgb, var(--color-button-text) 15%, transparent);
-}
-
-.footerContainer {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 40px;
-}
-
-.footerColumn {
-    flex: 1;
-    min-width: 250px;
-    font-weight: 300;
-}
-
-.footerColumn .titleFull {
-    font-size: 20px;
-}
-
-/* Versão da titleHeader compartilhada, mas com o acento de cor do rodapé.
-   Fica com estilo próprio (em vez de sobrepor o módulo de tipografia
-   compartilhado) pra não depender da ordem de carregamento entre módulos CSS. */
-.footerBrandHeader {
-    font-family: var(--font-family-body);
-    font-weight: 800;
-    color: var(--color-title-footer);
-}
-
-.copyright {
-    margin-top: 40px;
-    padding-top: 40px;
-    font-size: 14px;
-    font-weight: 300;
-    text-align: center;
-    border-top: 1px solid color-mix(in srgb, var(--color-button-text) 15%, transparent);
-}
-
-.footerHeading {
-    font-family: var(--font-family-body);
-    font-size: 18px;
-    font-weight: 500;
-    margin-bottom: 15px;
-    color: var(--color-text-title);
-}
-
-#footer-text {
-    margin-top: 15px;
-}
-
-.footerLinks li,
-.footerContact li {
-    margin-bottom: 10px;
-}
-
-.footerLinks a,
-.footerContact a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    opacity: 0.8;
-    transition: opacity 0.2s ease;
-}
-
-.footerLinks a:hover,
-.footerContact a:hover {
-    opacity: 1;
-}
-
 @media (max-width: 1024px) {
     .mainHeader {
         padding: 15px 20px;
@@ -197,21 +122,6 @@
     .ctaLink {
         padding: 8px 16px;
         font-size: 15px;
-    }
-
-    .footerContainer {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .footerColumn:first-child {
-        max-width: 450px;
-        margin: 0 auto;
-    }
-
-    .footerLinks a,
-    .footerContact a {
-        justify-content: center;
     }
 }
 
@@ -268,5 +178,290 @@
     .ctaLink {
         padding: 6px 12px;
         font-size: 14px;
+    }
+}
+
+/* ---------- Rodapé ---------- */
+
+/* Escuro nos dois temas, no mesmo tom do hero e da chamada final da
+   página inicial. As cores ficam locais ao rodapé. */
+.footer {
+    --footer-bg: #1A1411;
+    --footer-ink: #F5EFE8;
+    --footer-muted: rgba(245, 239, 232, 0.66);
+    --footer-line: rgba(255, 255, 255, 0.09);
+    --footer-gold: #F2B544;
+    --footer-accent: #E8845F;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+    padding: clamp(64px, 8vw, 104px) clamp(20px, 6vw, 96px) 32px;
+    background-color: var(--footer-bg);
+    color: var(--footer-muted);
+}
+
+/* Linha de luz no topo do rodapé */
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-image: linear-gradient(90deg, transparent, var(--footer-gold) 30%, var(--footer-accent) 70%, transparent);
+    opacity: 0.6;
+}
+
+.footerInner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* O bloco de links nunca fica mais estreito que o próprio conteúdo
+   (max-content), para nenhum link quebrar linha; a marca fica com o resto */
+.footerTop {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(max-content, 1.8fr);
+    gap: 48px clamp(40px, 6vw, 96px);
+}
+
+.footerBrand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.footerLogo {
+    font-family: var(--font-family-body);
+    font-weight: 500;
+    font-size: 1.4rem;
+    color: var(--footer-ink);
+}
+
+.footerLogo strong {
+    font-weight: 800;
+    color: var(--footer-accent);
+}
+
+.footerTagline {
+    max-width: 360px;
+    line-height: 1.7;
+}
+
+.footerCta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #2A1A10;
+    background-image: linear-gradient(135deg, #F6C453 0%, #E8923F 55%, #E07A5F 100%);
+    transition: translate 0.3s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.footerCta:hover {
+    translate: 0 -2px;
+    box-shadow: 0 14px 30px -14px rgba(232, 146, 63, 0.9);
+}
+
+/* Colunas do tamanho do próprio conteúdo, com a sobra distribuída entre
+   elas: assim nenhum link quebra linha enquanto houver espaço */
+.footerNav {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.footerHeading {
+    font-family: var(--font-family-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--footer-gold);
+}
+
+.footerList {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footerLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    color: var(--footer-muted);
+    transition: color 0.25s ease, translate 0.3s var(--ease-out);
+}
+
+.footerLink:hover {
+    color: var(--footer-ink);
+    translate: 4px 0;
+}
+
+/* Links dos projetos: inline-block para a seta seguir a última palavra
+   quando o nome quebra em duas linhas */
+.projectLink {
+    display: inline-block;
+}
+
+.externalIcon {
+    margin-left: 6px;
+    vertical-align: -0.1em;
+    font-size: 0.9rem;
+    opacity: 0.6;
+}
+
+.contactIcon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    color: var(--footer-gold);
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--footer-line);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.footerLink:hover .contactIcon {
+    background-color: rgba(242, 181, 68, 0.12);
+    border-color: rgba(242, 181, 68, 0.4);
+}
+
+.footerLink:focus-visible,
+.footerCta:focus-visible,
+.backToTop:focus-visible,
+.footerLogo:focus-visible {
+    outline: 2px solid var(--footer-gold);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+/* Assinatura gigante em degradê que vai sumindo para baixo */
+.wordmark {
+    margin-top: clamp(48px, 7vw, 88px);
+    font-family: var(--font-family-headings);
+    font-style: italic;
+    font-size: clamp(5rem, 21vw, 17rem);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    text-align: center;
+    color: transparent;
+    background-image: linear-gradient(180deg, rgba(242, 181, 68, 0.28) 0%, rgba(232, 132, 95, 0.12) 55%, transparent 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    user-select: none;
+}
+
+/* Sobe e aparece enquanto entra na tela, terminando quando aparece por
+   inteiro (o fim da página vem logo depois, então não dá para esperar
+   mais que isso). Sem suporte, fica parada. */
+@supports (animation-timeline: view()) {
+    .wordmark {
+        animation: wordmarkIn linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+    }
+
+    @keyframes wordmarkIn {
+        from {
+            opacity: 0;
+            translate: 0 35%;
+        }
+        to {
+            opacity: 1;
+            translate: 0 0;
+        }
+    }
+}
+
+.footerBottom {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--footer-line);
+    font-size: 0.875rem;
+}
+
+.backToTop {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--footer-line);
+    background: none;
+    font: inherit;
+    color: var(--footer-muted);
+    cursor: pointer;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.backToTop svg {
+    transition: translate 0.3s var(--ease-out);
+}
+
+.backToTop:hover {
+    color: var(--footer-ink);
+    border-color: rgba(242, 181, 68, 0.5);
+}
+
+.backToTop:hover svg {
+    translate: 0 -3px;
+}
+
+/* Abaixo disso marca + links não cabem lado a lado: a marca sobe */
+@media (max-width: 1080px) {
+    .footerTop {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .footerNav {
+        grid-template-columns: repeat(2, auto);
+        justify-content: start;
+        column-gap: 40px;
+    }
+
+    /* Contato ocupa a linha inteira: o e-mail é longo */
+    .footerColumn:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wordmark {
+        animation: none;
+    }
+
+    .footerLink,
+    .footerCta,
+    .backToTop svg {
+        transition: none;
+    }
+
+    .footerLink:hover,
+    .footerCta:hover,
+    .backToTop:hover svg {
+        translate: none;
     }
 }

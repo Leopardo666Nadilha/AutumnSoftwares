@@ -29,11 +29,8 @@
     --color-text-title: #EAE6E3;        /* Texto "Pergaminho" (Claro e quente) */
     --color-primary: #D95F43;           /* Laranja "Terracota" (Para botões e CTAs) */
     --color-accent: #5A6349;            /* Verde "Oliva" (Para detalhes ou subtítulos) */
-    --color-button-background: #2D3748; /* Fundo escuro para botões secundários */
-    --color-button-text: #FAF8F5;       /* Texto claro para botões secundários */
     --color-card-background: #FAF8F5;   /* Cor de fundo para os cards no modo claro */
-    --color-footer: #5A6349;            /* Cor de fundo para o footer */
-    --color-title-footer: #E07A5F;      /* Mesma terracota brilhante do dark mode para o footer*/
+    --color-footer: #5A6349;            /* Verde oliva dos botões do portfólio (o rodapé tem cores próprias em Layout.module.css) */
     --color-button-portfolio: #2A2726;  /* Cor de fundo para os botoes do portfólio no modo claro */
   }
 

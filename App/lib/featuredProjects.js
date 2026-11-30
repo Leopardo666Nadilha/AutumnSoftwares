@@ -5,11 +5,13 @@ import previewAutumnRunes from '../public/portfolio-preview-5.jpg';
 // Projetos em destaque na página inicial, usados pelo showcase do Hero e
 // pela seção "Projetos de destaque" (components/PortfolioHighlights.js).
 // id: mesmo slug usado em /portfolio#id | focus: object-position do recorte
-// 16:10 da imagem | url/domain: site no ar.
+// 16:10 da imagem | url/domain: site no ar | shortName (opcional): nome
+// curto para listas compactas, como o rodapé.
 export const FEATURED_PROJECTS = [
     {
         id: 'MotorTributario',
         name: 'Motor Tributário Autumn',
+        shortName: 'Motor Tributário',
         category: 'Gestão tributária',
         description: 'Plataforma para emissão e consulta de notas fiscais já no novo modelo da reforma tributária, com aprovação pela SEFAZ. Conta com um dashboard e ferramentas de gestão aprimoradas para o fluxo e controle tributário.',
         tags: ['Reforma tributária', 'Integração SEFAZ', 'Dashboard'],

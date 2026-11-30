@@ -6,7 +6,7 @@ import Head from 'next/head';
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import styles from '../styles/Solicitacao.module.css';
 import typography from '../styles/shared/typography.module.css';
-import { SITE_URL } from '../lib/siteConfig';
+import { SITE_URL, CONTACT } from '../lib/siteConfig';
 
 const steps = ["Seus Dados", "O Desafio", "Detalhes Técnicos", "Escopo & Prazos"];
 
@@ -426,11 +426,11 @@ function SolicitacaoForm() {
                     Entendemos perfeitamente. Se o formulário não for o ideal para você, sinta-se à vontade para enviar um resumo da sua ideia diretamente para o nosso e-mail ou WhatsApp. Estamos prontos para ouvir.
                 </p>
                 <div className={styles.directContactInfo}>
-                    <a href="mailto:softwares.autumn@gmail.com" className={styles.contactLink}>
-                        E-mail: softwares.autumn@gmail.com
+                    <a href={`mailto:${CONTACT.email}`} className={styles.contactLink}>
+                        E-mail: {CONTACT.email}
                     </a>
-                    <a href="https://wa.me/5547991739602" target="_blank" rel="noopener noreferrer" className={styles.contactLink} aria-label="WhatsApp: (47) 99173-9602 (abre em nova guia)">
-                        WhatsApp: (47) 99173-9602
+                    <a href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer" className={styles.contactLink} aria-label={`WhatsApp: ${CONTACT.phone} (abre em nova guia)`}>
+                        WhatsApp: {CONTACT.phone}
                     </a>
                 </div>
             </div>
