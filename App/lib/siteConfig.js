@@ -26,7 +26,7 @@ export const STRUCTURED_DATA = {
             '@id': `${SITE_URL}/#organization`,
             name: SITE_NAME,
             url: SITE_URL,
-            logo: `${SITE_URL}/logo-email.png`,
+            logo: `${SITE_URL}/logo-email.jpg`,
             image: DEFAULT_OG_IMAGE,
             description: 'Desenvolvimento de software sob demanda: aplicações web, aplicativos mobile, automações de processos e integrações personalizadas.',
             foundingDate: '2025',

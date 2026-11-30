@@ -54,7 +54,11 @@ export default function Hero() {
                         sizes="100vw"
                         quality={75}
                         placeholder="blur"
-                        preload
+                        // Maior elemento da tela inicial: carrega na hora e com
+                        // prioridade alta. (preload gerava a tag de pré-carregamento
+                        // duplicada no HTML.)
+                        loading="eager"
+                        fetchPriority="high"
                         className={styles.image}
                     />
                 </div>

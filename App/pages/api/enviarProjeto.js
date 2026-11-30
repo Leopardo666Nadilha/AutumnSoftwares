@@ -1,6 +1,7 @@
 import nodemailer from 'nodemailer';
 import { LRUCache } from 'lru-cache';
 import path from 'path';
+import { EMAIL_REGEX } from '../../lib/validation';
 
 // --- Início da Implementação do Rate Limiter ---
 
@@ -20,7 +21,8 @@ const rateLimit = (options) => {
         tokenCount[0] += 1;
 
         const currentUsage = tokenCount[0];
-        const isRateLimited = currentUsage >= limit;
+        // '>' (e não '>='): a requisição de número "limit" ainda é permitida
+        const isRateLimited = currentUsage > limit;
         res.setHeader('X-RateLimit-Limit', limit);
         res.setHeader('X-RateLimit-Remaining', isRateLimited ? 0 : limit - currentUsage);
 
@@ -98,12 +100,11 @@ export default async function handler(req, res) {
 
   // 3. Validação e Sanitização dos Dados
   const { fullName, email, company, phone, challenge, solutionType, integrationNeeded, investmentRange, urgency, services } = req.body;
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!fullName || !email || !challenge || !solutionType || !investmentRange || !urgency || !services) {
     return res.status(400).json({ message: 'Todos os campos obrigatórios devem ser preenchidos.' });
   }
-  if (!emailRegex.test(email)) {
+  if (!EMAIL_REGEX.test(email)) {
     return res.status(400).json({ message: 'O formato do e-mail é inválido.' });
   }
 
@@ -137,8 +138,11 @@ export default async function handler(req, res) {
   // Usamos uma função simples para sanitizar e evitar XSS
   const sanitize = (text) => text ? text.replace(/</g, '&lt;').replace(/>/g, '&gt;') : '';
 
+  // O remetente é a própria conta do site: enviar "como" o visitante faz o
+  // provedor de e-mail rejeitar a mensagem ou mandá-la para o spam (SPF/DMARC).
+  // O nome do visitante aparece no remetente e "Responder" vai direto para ele.
   const mailToCompany = {
-    from: `"${fullName}" <${email}>`,
+    from: { name: `${fullName} (via site)`, address: process.env.EMAIL_SERVER_USER },
     to: process.env.EMAIL_TO,
     replyTo: email,
     subject: `Nova Solicitação de Projeto: ${sanitize(company) || 'Empresa não informada'}`,
@@ -146,7 +150,7 @@ export default async function handler(req, res) {
       <h1>Nova Solicitação de Projeto</h1>
       <p><strong>Nome:</strong> ${sanitize(fullName)}</p>
       <p><strong>Empresa:</strong> ${sanitize(company) || 'Não informado'}</p>
-      <p><strong>E-mail:</strong> ${email}</p>
+      <p><strong>E-mail:</strong> ${sanitize(email)}</p>
       <p><strong>Telefone:</strong> ${sanitize(phone) || 'Não informado'}</p>
       <hr>
       <h2>Detalhes do Projeto</h2>
@@ -208,8 +212,8 @@ export default async function handler(req, res) {
     `,
     attachments: [
       {
-        filename: 'logo-email.png',
-        path: path.join(process.cwd(), 'public', 'logo-email.png'),
+        filename: 'logo-email.jpg',
+        path: path.join(process.cwd(), 'public', 'logo-email.jpg'),
         cid: 'logo' // O mesmo 'cid' usado na tag <img>
       }
     ]

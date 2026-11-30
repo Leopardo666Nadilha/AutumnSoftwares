@@ -1,4 +1,3 @@
-import React from 'react';
 import { useState, useEffect, useRef } from 'react';
 import { PiCheckCircle } from 'react-icons/pi';
 import Link from 'next/link';
@@ -6,7 +5,9 @@ import Head from 'next/head';
 import { GoogleReCaptchaProvider, useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import styles from '../styles/Solicitacao.module.css';
 import typography from '../styles/shared/typography.module.css';
+import useFadeIn from '../lib/useFadeIn';
 import { SITE_URL, CONTACT } from '../lib/siteConfig';
+import { EMAIL_REGEX } from '../lib/validation';
 
 const steps = ["Seus Dados", "O Desafio", "Detalhes Técnicos", "Escopo & Prazos"];
 
@@ -104,8 +105,7 @@ function SolicitacaoForm() {
     };
 
     const handleEmailBlur = () => {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (formData.email && !emailRegex.test(formData.email)) {
+        if (formData.email && !EMAIL_REGEX.test(formData.email)) {
             setEmailError('E-mail inválido');
         } else {
             setEmailError('');
@@ -123,24 +123,7 @@ function SolicitacaoForm() {
         }));
     };
 
-    useEffect(() => {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
-
-        const sections = document.querySelectorAll('.fade-in-section');
-        sections.forEach(section => observer.observe(section));
-
-        // Limpeza ao desmontar o componente
-        return () => sections.forEach(section => observer.unobserve(section));
-    }, []);
+    useFadeIn();
 
     // Efeito para rolar para o topo na tela de sucesso
     useEffect(() => {
@@ -149,10 +132,13 @@ function SolicitacaoForm() {
         }
     }, [submissionStatus]);
 
-    // Placeholder para a função de envio
+    // Envia a solicitação para a API (pages/api/enviarProjeto.js)
     const handleSubmit = async (e) => {
         // Previne o recarregamento da página ao submeter o formulário
         e.preventDefault();
+
+        // Ignora cliques repetidos enquanto um envio está em andamento
+        if (submissionStatus === 'loading') return;
 
         if (!executeRecaptcha) {
             console.error("reCAPTCHA não está pronto.");
@@ -160,10 +146,12 @@ function SolicitacaoForm() {
             return;
         }
 
-        const recaptchaToken = await executeRecaptcha('solicitacaoForm');
+        // 'loading' antes de esperar o reCAPTCHA: o botão já fica desativado
+        // durante a verificação, evitando um segundo envio por clique duplo
         setSubmissionStatus('loading');
 
         try {
+            const recaptchaToken = await executeRecaptcha('solicitacaoForm');
             const response = await fetch('/api/enviarProjeto', {
                 method: 'POST',
                 headers: {
@@ -188,18 +176,16 @@ function SolicitacaoForm() {
                 setSubmissionStatus('error');
             }
         } catch (error) {
-            // Este erro ocorre se a API estiver totalmente offline.
+            // Falha de rede: API fora do ar ou reCAPTCHA sem conseguir responder.
             setApiError('Erro de conexão. Verifique sua internet e tente novamente.');
             console.error("Falha no envio:", error);
-            // Aqui você poderia exibir uma mensagem genérica para o usuário
             setSubmissionStatus('error');
         }
     };
     const isStepValid = () => {
         switch (currentStep) {
             case 1: {
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                const isEmailValid = emailRegex.test(formData.email);
+                const isEmailValid = EMAIL_REGEX.test(formData.email);
                 return formData.fullName.trim() !== '' && formData.company.trim() !== '' && isEmailValid && formData.phone.length >= 14; // Verifica se o telefone está preenchido
             }
             case 2:
@@ -384,7 +370,7 @@ function SolicitacaoForm() {
                 </div>
 
                 {/* Conteúdo da Etapa */}
-                <form className="solicitacao-form" onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit}>
                     {renderStepContent()}
 
                     {/* Navegação movida para dentro do formulário */}
@@ -401,7 +387,7 @@ function SolicitacaoForm() {
                                 Avançar
                             </button>
                         ) : (
-                            <button type="submit" id='submit-button' className={styles.formButton} disabled={!isStepValid() || !executeRecaptcha || submissionStatus === 'loading'}>
+                            <button type="submit" className={styles.formButton} disabled={!isStepValid() || !executeRecaptcha || submissionStatus === 'loading'}>
                                 {(() => {
                                     if (submissionStatus === 'loading') return 'Enviando...';
                                     if (!executeRecaptcha) return 'Aguardando reCAPTCHA...';

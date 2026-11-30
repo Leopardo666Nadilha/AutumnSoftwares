@@ -143,3 +143,16 @@ a {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* Com "reduzir movimento" ativado no sistema: sem rolagem suave e sem o
+   deslize do fade (o conteúdo só aparece, sem se mover). */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .fade-in-section {
+        transform: none;
+        transition: opacity 0.3s ease-out;
+    }
+}

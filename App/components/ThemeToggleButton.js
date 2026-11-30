@@ -2,12 +2,16 @@ import { useTheme } from '../context/ThemeContext';
 import { BsSun, BsMoon } from 'react-icons/bs';
 import styles from './ThemeToggleButton.module.css';
 
+// Os dois ícones são renderizados e o CSS mostra o certo conforme a classe
+// .dark no <html> (aplicada pelo ThemeScript antes da hidratação). Assim o
+// ícone já nasce correto, sem trocar de lua para sol depois de carregar.
 const ThemeToggleButton = () => {
-  const { theme, toggleTheme } = useTheme(); // Usando o hook personalizado para obter o tema e a função de alternância
+  const { toggleTheme } = useTheme();
 
   return (
     <button onClick={toggleTheme} className={styles.themeToggleButton} aria-label="Alternar tema">
-      {theme === 'light' ? <BsMoon /> : <BsSun />}
+      <BsMoon className={styles.moon} aria-hidden="true" />
+      <BsSun className={styles.sun} aria-hidden="true" />
     </button>
   );
 };

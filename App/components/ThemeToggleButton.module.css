@@ -14,3 +14,16 @@
     color: var(--color-primary);
     transform: scale(1.1);
 }
+
+/* Tema claro mostra a lua (ativar escuro); tema escuro mostra o sol */
+.sun {
+    display: none;
+}
+
+:global(.dark) .moon {
+    display: none;
+}
+
+:global(.dark) .sun {
+    display: block;
+}

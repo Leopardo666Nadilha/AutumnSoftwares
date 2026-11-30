@@ -17,9 +17,8 @@ export function ThemeProvider({ children }) {
   // Função para alternar o tema, chamada pelo botão no Header.
   const toggleTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
-    const root = document.documentElement;
-    root.classList.remove('light', 'dark'); // Limpa classes antigas
-    root.classList.add(newTheme); // Adiciona a classe do tema atual
+    // Só o tema escuro tem classe (:root.dark em globals.css); o claro é o padrão.
+    document.documentElement.classList.toggle('dark', newTheme === 'dark');
     setTheme(newTheme);
     try {
       localStorage.setItem('theme', newTheme); // Salva a nova escolha no localStorage.
