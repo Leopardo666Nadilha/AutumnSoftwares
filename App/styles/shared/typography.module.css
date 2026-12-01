@@ -1,6 +1,6 @@
 /*
   Átomos de tipografia reaproveitados em várias páginas/componentes
-  (Sobre, Portfólio, Solicitação e Layout).
+  (Portfólio, Solicitação e Layout).
   Por serem usados em mais de um arquivo, ficam num módulo compartilhado
   em vez de duplicados ou soltos no global.
 */

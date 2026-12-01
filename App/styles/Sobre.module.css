@@ -1,93 +1,497 @@
-/* Estilos exclusivos da página Sobre (pages/sobre.js) */
+/* Estilos exclusivos da página Sobre (pages/sobre.js).
+   Selo, títulos de seção e destaque em itálico vêm de
+   styles/shared/sectionHeading.module.css. */
 
-.aboutPageContent {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    gap: 2rem;
-    min-height: calc(100vh - 70px);
-    padding: 2rem;
-    background-color: var(--color-background);
+.intro,
+.values,
+.journey {
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --gold: #F2B544;
 }
 
-.aboutIntroSection {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-    width: 100%;
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-/* Modificador aplicado junto com sections.benefitsContainer (módulo compartilhado) */
-.aboutBenefits {
+/* ---------- Apresentação ---------- */
+
+.intro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    overflow: clip;
+    padding: clamp(56px, 8vw, 112px) clamp(20px, 6vw, 96px) clamp(64px, 8vw, 112px);
+}
+
+.introGlow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(40% 55% at 85% 20%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%),
+        radial-gradient(35% 50% at 5% 85%, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 70%);
+}
+
+.introInner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(40px, 6vw, 88px);
+}
+
+.introTitle {
+    margin-top: 18px;
+    font-size: clamp(2.4rem, 5vw, 4.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    text-wrap: balance;
+}
+
+.introSubtitle {
+    margin-top: 22px;
+    max-width: 520px;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
+}
+
+/* Fatos rápidos: valor em destaque, rótulo pequeno acima */
+.facts {
+    margin-top: 40px;
+    display: flex;
     flex-wrap: wrap;
+    gap: 20px 44px;
+    padding-top: 28px;
+    border-top: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
 }
 
-.aboutTextBlock {
-    max-width: 800px;
-    width: 100%;
-    text-align: center;
-    margin-top: 25px;
+.fact {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
 }
 
-.aboutTextBlock h2 {
-    font-size: 36px;
-    margin-bottom: 10px;
-}
-
-.aboutTextBlock p {
-    font-size: 18px;
-    line-height: 1.7;
+.factValue {
+    font-family: var(--font-family-headings);
+    font-size: 1.45rem;
     color: var(--color-text);
 }
 
-.aboutImageContainer {
-    min-width: 300px;
-    max-width: 1100px;
-    width: 100%;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+.factLabel {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-text) 60%, transparent);
+}
+
+.introMedia {
     position: relative;
 }
 
-.aboutImageOverlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(217, 95, 67, 0.25), rgba(214, 158, 46, 0.25));
-    z-index: 1;
-    border-radius: 20px;
+/* overflow: clip (e não hidden) para não virar contêiner de rolagem e
+   travar o parallax da imagem, que usa view() */
+.imageFrame {
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+    border-radius: 28px;
+    box-shadow: 0 40px 80px -40px rgba(45, 25, 15, 0.55);
 }
 
-.aboutImage {
+.image {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
+    transition: scale 0.8s var(--ease-out);
 }
 
-.historySection {
-    margin: 40px 0 25px;
+.imageFrame:hover .image {
+    scale: 1.04;
+}
+
+/* Tom quente por cima da foto, nas cores da marca */
+.imageTint {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(217, 95, 67, 0.22), rgba(214, 158, 46, 0.12) 60%, transparent);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+/* Dentro da moldura, com o mesmo recuo da esquerda e de baixo */
+.mediaBadge {
+    position: absolute;
+    left: clamp(14px, 2vw, 24px);
+    bottom: clamp(14px, 2vw, 24px);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    background-color: color-mix(in srgb, var(--color-card-background) 88%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+    box-shadow: 0 20px 40px -20px rgba(45, 25, 15, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: float 6s ease-in-out infinite;
+}
+
+.mediaBadge svg {
+    font-size: 1.3rem;
+    color: var(--color-primary);
+}
+
+/* ---------- Valores ---------- */
+
+.values {
+    padding: clamp(72px, 9vw, 120px) clamp(20px, 6vw, 96px);
+    background-color: color-mix(in srgb, var(--color-card-background) 55%, var(--color-background));
+    border-block: 1px solid color-mix(in srgb, var(--color-text) 7%, transparent);
+}
+
+.sectionHeader {
     text-align: center;
 }
 
-.historyTextContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-top: 20px;
+.valuesGrid {
+    margin-top: clamp(40px, 5vw, 64px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
 }
 
-.historyParagraph {
-    text-align: justify;
-    margin: 0;
+.value {
+    position: relative;
+    height: 100%;
+    padding: 36px 32px 32px;
+    border-radius: 20px;
+    background-color: var(--color-card-background);
+    border: 1px solid color-mix(in srgb, var(--color-text) 9%, transparent);
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+/* Barra em degradê que cresce no topo do card ao passar o mouse */
+.value::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 32px;
+    right: 32px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background-image: linear-gradient(90deg, var(--gold), var(--color-primary));
+    transform: scaleX(0.25);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-out);
+}
+
+.value:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+    box-shadow: 0 28px 50px -30px rgba(45, 25, 15, 0.4);
+}
+
+.value:hover::before {
+    transform: scaleX(1);
+}
+
+.valueIcon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    font-size: 1.6rem;
+    color: var(--color-primary);
+    background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 25%, transparent);
+    transition: background-color 0.4s ease, color 0.4s ease, rotate 0.4s var(--ease-out);
+}
+
+.value:hover .valueIcon {
+    color: #2A1A10;
+    background-color: var(--gold);
+    rotate: -8deg;
+}
+
+.valueTitle {
+    margin-top: 24px;
+    font-size: 1.45rem;
+    color: var(--color-text);
+}
+
+.valueText {
+    margin-top: 12px;
+    line-height: 1.7;
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
+}
+
+/* ---------- Jornada ---------- */
+
+.journey {
+    padding: clamp(72px, 9vw, 128px) clamp(20px, 6vw, 96px) clamp(40px, 5vw, 64px);
+}
+
+.journeyInner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(40px, 7vw, 112px);
+    align-items: start;
+}
+
+/* Título e citação acompanham a leitura da linha do tempo */
+.journeyAside {
+    position: sticky;
+    top: 120px;
+}
+
+.pullQuote {
+    margin-top: 32px;
+    padding-left: 22px;
+    border-left: 3px solid var(--gold);
+    font-family: var(--font-family-headings);
+    font-style: italic;
+    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-text) 85%, transparent);
+}
+
+.timeline {
+    --dot: 18px;
+    --rail-x: calc(var(--dot) / 2);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(40px, 5vw, 64px);
+    padding-left: 48px;
+}
+
+/* Trilho: linha clara de fundo... */
+.timeline::before,
+.timeline::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: calc(var(--rail-x) - 1px);
+    width: 2px;
+    border-radius: 2px;
+}
+
+.timeline::before {
+    background-color: color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+
+/* ...e o preenchimento em degradê, que cresce com a rolagem */
+.timeline::after {
+    background-image: linear-gradient(180deg, var(--gold), var(--color-primary));
+    transform-origin: top;
+}
+
+.step {
+    position: relative;
+}
+
+.stepDot {
+    position: absolute;
+    top: 6px;
+    left: calc(-48px + var(--rail-x) - var(--dot) / 2);
+    z-index: 1;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    box-shadow:
+        0 0 0 4px var(--color-background),
+        0 0 0 8px color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+
+.stepMarker {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.stepTitle {
+    margin-top: 8px;
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    color: var(--color-text);
+}
+
+.stepText {
+    margin-top: 14px;
+    max-width: 620px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: color-mix(in srgb, var(--color-text) 82%, transparent);
+}
+
+/* ---------- Animações por rolagem ---------- */
+
+/* Sem suporte, a linha fica cheia, os marcos acesos e a foto parada */
+@supports (animation-timeline: view()) {
+    /* A linha do tempo é a referência da rolagem; o pseudo-elemento do
+       preenchimento usa o timeline nomeado dela */
+    .timeline {
+        view-timeline-name: --journey;
+    }
+
+    /* A ponta do preenchimento acompanha o centro da tela: começa quando o
+       topo da lista chega ao meio da tela (50vh de rolagem desde que ela
+       aparece) e termina quando a base chega lá */
+    .timeline::after {
+        animation: fillRail linear both;
+        animation-timeline: --journey;
+        animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+
+    /* Cada marco acende ao cruzar o centro da tela, junto com a linha */
+    .stepDot {
+        animation: dotOn linear both;
+        animation-timeline: view();
+        animation-range: cover calc(50vh - 24px) cover 50vh;
+    }
+
+    /* Parallax leve: a foto desliza dentro da moldura */
+    .image {
+        scale: 1.1;
+        animation: drift linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+    }
+
+    .imageFrame:hover .image {
+        scale: 1.14;
+    }
+
+    @keyframes fillRail {
+        from {
+            transform: scaleY(0);
+        }
+        to {
+            transform: scaleY(1);
+        }
+    }
+
+    @keyframes dotOn {
+        from {
+            background-color: color-mix(in srgb, var(--color-text) 25%, var(--color-background));
+            box-shadow:
+                0 0 0 4px var(--color-background),
+                0 0 0 8px transparent;
+        }
+    }
+
+    @keyframes drift {
+        from {
+            translate: 0 -4%;
+        }
+        to {
+            translate: 0 4%;
+        }
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -8px;
+    }
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 1024px) {
+    .introInner {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 680px;
+    }
+
+    .valuesGrid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 640px;
+        margin-inline: auto;
+    }
+
+    .journeyInner {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 680px;
+    }
+
+    .journeyAside {
+        position: static;
+    }
 }
 
 @media (max-width: 768px) {
-    .aboutPageContent {
-        padding: 1rem;
+    .facts {
+        gap: 16px 28px;
+    }
+
+    .factValue {
+        font-size: 1.2rem;
+    }
+
+    .mediaBadge {
+        font-size: 0.85rem;
+    }
+
+    .value {
+        padding: 30px 24px 26px;
+    }
+
+    .value::before {
+        left: 24px;
+        right: 24px;
+    }
+
+    .timeline {
+        padding-left: 40px;
+    }
+
+    .stepDot {
+        left: calc(-40px + var(--rail-x) - var(--dot) / 2);
+    }
+}
+
+/* ---------- Acessibilidade: movimento reduzido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .mediaBadge,
+    .timeline::after,
+    .stepDot,
+    .image {
+        animation: none;
+    }
+
+    .image,
+    .imageFrame:hover .image {
+        scale: 1;
+    }
+
+    .value,
+    .value::before,
+    .valueIcon {
+        transition: none;
+    }
+
+    .value:hover {
+        transform: none;
     }
 }

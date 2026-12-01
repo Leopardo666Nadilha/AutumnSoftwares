@@ -1,8 +1,8 @@
 /*
-  Cabeçalho padrão das seções da página inicial (selo, título com destaque
-  em itálico e subtítulo), usado por components/Benefits.js e
-  components/PortfolioHighlights.js. O layout (colunas, alinhamento) fica
-  no módulo de cada seção.
+  Cabeçalho padrão das seções (selo, título com destaque em itálico e
+  subtítulo), usado por components/Benefits.js,
+  components/PortfolioHighlights.js e pages/sobre.js. O layout (colunas,
+  alinhamento) fica no módulo de cada seção.
 */
 
 .eyebrow {

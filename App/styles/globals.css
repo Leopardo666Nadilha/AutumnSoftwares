@@ -18,9 +18,8 @@
   CSS Modules ao lado de cada componente/página:
     - components/*.module.css
     - styles/*.module.css (uma página cada)
-    - styles/shared/*.module.css (átomos usados em 2+ lugares: tipografia,
-      o padrão "seção com cards de benefício" e o cabeçalho das seções
-      da página inicial)
+    - styles/shared/*.module.css (átomos usados em 2+ lugares: tipografia
+      e o cabeçalho das seções)
 */
 
 :root {
@@ -128,8 +127,8 @@ a {
 
 /*
   EXCEÇÃO 1: utilitário de animação "fade in ao rolar a página".
-  Fica global porque index.js, sobre.js, portfolio.js e solicitacao.js
-  alternam a classe "is-visible" via classList.add() usando o literal
+  Fica global porque o hook lib/useFadeIn.js (usado pelas páginas) alterna
+  a classe "is-visible" via classList.add() usando o literal
   ".fade-in-section" num IntersectionObserver — um CSS Module iria
   hashear esse nome e quebrar o seletor usado em runtime pelo JS.
 */
