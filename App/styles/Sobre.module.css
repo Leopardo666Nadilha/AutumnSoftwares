@@ -31,7 +31,9 @@
     pointer-events: none;
     background:
         radial-gradient(40% 55% at 85% 20%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%),
-        radial-gradient(35% 50% at 5% 85%, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 70%);
+        radial-gradient(35% 50% at 5% 65%, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 70%);
+    /* Apaga aos poucos antes da base, sem linha reta na divisa da seção */
+    mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
 }
 
 .introInner {

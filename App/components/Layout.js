@@ -4,7 +4,6 @@ import ThemeToggleButton from './ThemeToggleButton';
 import { PiArrowRight, PiArrowUp, PiArrowUpRight, PiEnvelopeSimple, PiMapPin, PiWhatsappLogo } from 'react-icons/pi';
 import { useRouter } from 'next/router';
 import styles from './Layout.module.css';
-import typography from '../styles/shared/typography.module.css';
 import { SITE_NAME, DEFAULT_OG_IMAGE, STRUCTURED_DATA, CONTACT } from '../lib/siteConfig';
 import { FEATURED_PROJECTS } from '../lib/projects';
 
@@ -20,7 +19,7 @@ const Header = () => {
     return (
         <header className={styles.mainHeader}>
             <nav className={styles.brandRow}>
-                <Link href="/" className={styles.titleFull}><strong className={typography.titleHeader}>Autumn</strong> Softwares</Link>
+                <Link href="/" className={styles.titleFull}><strong className={styles.brandAccent}>Autumn</strong> Softwares</Link>
                 {/* Só aparece abaixo de 480px — sobe pro lado do título pra
                     sobrar espaço e o resto do nav caber numa linha só. */}
                 <span className={styles.mobileThemeToggle}>

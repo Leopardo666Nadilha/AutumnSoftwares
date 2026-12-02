@@ -25,7 +25,9 @@
     pointer-events: none;
     background:
         radial-gradient(40% 60% at 15% 10%, color-mix(in srgb, var(--gold) 15%, transparent), transparent 70%),
-        radial-gradient(35% 55% at 90% 80%, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 70%);
+        radial-gradient(35% 55% at 90% 60%, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 70%);
+    /* Apaga aos poucos antes da base, sem linha reta onde os projetos começam */
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
 }
 
 .headerInner {

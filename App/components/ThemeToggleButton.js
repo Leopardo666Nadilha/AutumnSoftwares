@@ -9,7 +9,7 @@ const ThemeToggleButton = () => {
   const { toggleTheme } = useTheme();
 
   return (
-    <button onClick={toggleTheme} className={styles.themeToggleButton} aria-label="Alternar tema">
+    <button type="button" onClick={toggleTheme} className={styles.themeToggleButton} aria-label="Alternar tema">
       <BsMoon className={styles.moon} aria-hidden="true" />
       <BsSun className={styles.sun} aria-hidden="true" />
     </button>

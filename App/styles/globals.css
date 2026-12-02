@@ -18,8 +18,8 @@
   CSS Modules ao lado de cada componente/página:
     - components/*.module.css
     - styles/*.module.css (uma página cada)
-    - styles/shared/*.module.css (átomos usados em 2+ lugares: tipografia
-      e o cabeçalho das seções)
+    - styles/shared/*.module.css (átomos usados em 2+ lugares, como o
+      cabeçalho das seções)
 */
 
 :root {

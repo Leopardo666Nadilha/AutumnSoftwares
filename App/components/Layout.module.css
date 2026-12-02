@@ -25,6 +25,12 @@
     font-size: 24px;
 }
 
+/* "Autumn" em destaque na marca do cabeçalho */
+.brandAccent {
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
 .mainHeader {
     display: flex;
     justify-content: space-between;
