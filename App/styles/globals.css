@@ -3,16 +3,16 @@
   1. Variáveis de tema (:root / :root.dark)
   2. Reset padrão (CSS reset clássico + box-sizing)
   3. Regras base de elementos HTML (html, body, headings, a)
-  4. Uma exceção documentada abaixo, que precisa ficar global por ser
-     referenciada fora do escopo de um único módulo CSS.
+  4. Duas exceções documentadas abaixo (.fade-in-section e .enter-on-load),
+     classes globais aplicadas direto pelo nome nas páginas.
 
-  Importante: @keyframes NÃO entra aqui, mesmo quando usado por mais de
-  um módulo. CSS Modules hasheia o nome usado em "animation:" mesmo sem
-  um @keyframes local correspondente, então uma referência a um keyframe
-  definido só aqui nunca casaria com nada dentro do módulo. Cada módulo
-  que precisa de uma animação declara o próprio @keyframes localmente
-  (ex: components/Hero.module.css e ScrollDownIndicator.module.css têm
-  cada um os seus).
+  Importante: módulos não podem usar @keyframes daqui. CSS Modules hasheia
+  o nome usado em "animation:" mesmo sem um @keyframes local
+  correspondente, então uma referência a um keyframe definido só aqui
+  nunca casaria com nada dentro do módulo. Cada módulo que precisa de uma
+  animação declara o próprio @keyframes localmente (ex:
+  components/Hero.module.css e ScrollDownIndicator.module.css têm cada um
+  os seus). O único keyframe daqui é o da exceção 2, usado só por ela.
 
   Todo o resto (header/footer, hero, cards, formulário, etc.) vive em
   CSS Modules ao lado de cada componente/página:
@@ -108,7 +108,7 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-family-headings);
-    color: var(--color-accent);
+    color: var(--color-text);
 }
 
 a {
@@ -140,6 +140,25 @@ a {
     transform: translateY(0);
 }
 
+/*
+  EXCEÇÃO 2: entrada dos blocos do topo das páginas (cabeçalhos da Sobre,
+  do Portfólio e da Solicitação). Ao contrário do .fade-in-section, roda
+  só com CSS desde a primeira pintura, sem esperar o JavaScript: o maior
+  elemento da tela aparece mais cedo. Fica global junto do keyframe, que é
+  usado só aqui (módulos não enxergam keyframes globais). O atraso de cada
+  bloco vem de --enter-delay.
+*/
+.enter-on-load {
+    animation: enterOnLoad 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0s) both;
+}
+
+@keyframes enterOnLoad {
+    from {
+        opacity: 0;
+        translate: 0 16px;
+    }
+}
+
 /* Com "reduzir movimento" ativado no sistema: sem rolagem suave e sem o
    deslize do fade (o conteúdo só aparece, sem se mover). */
 @media (prefers-reduced-motion: reduce) {
@@ -150,5 +169,15 @@ a {
     .fade-in-section {
         transform: none;
         transition: opacity 0.3s ease-out;
+    }
+
+    .enter-on-load {
+        animation-name: enterOnLoadFade;
+    }
+
+    @keyframes enterOnLoadFade {
+        from {
+            opacity: 0;
+        }
     }
 }

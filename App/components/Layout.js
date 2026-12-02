@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import ThemeToggleButton from './ThemeToggleButton';
@@ -13,42 +14,79 @@ const NAV_LINKS = [
     { href: '/portfolio', label: 'Portfólio' },
 ];
 
+// No desktop os links e o botão ficam na barra; em telas de até 900px
+// viram um painel que abre pelo botão de menu.
 const Header = () => {
-    const router = useRouter(); // Hook para obter a rota atual
+    const router = useRouter();
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    // Fecha o menu ao navegar para outra página
+    useEffect(() => {
+        const closeMenu = () => setMenuOpen(false);
+        router.events.on('routeChangeStart', closeMenu);
+        return () => router.events.off('routeChangeStart', closeMenu);
+    }, [router.events]);
+
+    // Esc fecha o menu aberto
+    useEffect(() => {
+        if (!menuOpen) return undefined;
+        const onKeyDown = (event) => {
+            if (event.key === 'Escape') setMenuOpen(false);
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [menuOpen]);
 
     return (
-        <header className={styles.mainHeader}>
-            <nav className={styles.brandRow}>
-                <Link href="/" className={styles.titleFull}><strong className={styles.brandAccent}>Autumn</strong> Softwares</Link>
-                {/* Só aparece abaixo de 480px — sobe pro lado do título pra
-                    sobrar espaço e o resto do nav caber numa linha só. */}
-                <span className={styles.mobileThemeToggle}>
+        <header className={`${styles.header} ${menuOpen ? styles.headerOpen : ''}`}>
+            <div className={styles.headerInner}>
+                <Link href="/" className={styles.brand}>
+                    <strong className={styles.brandAccent}>Autumn</strong> Softwares
+                </Link>
+
+                <nav id="main-nav" className={styles.nav} aria-label="Principal">
+                    <ul className={styles.navList}>
+                        {NAV_LINKS.map(({ href, label }) => {
+                            const isActive = router.pathname === href;
+                            return (
+                                <li key={href}>
+                                    <Link
+                                        href={href}
+                                        className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
+                                        aria-current={isActive ? 'page' : undefined}
+                                    >
+                                        {label}
+                                    </Link>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                    <Link
+                        href="/solicitacao"
+                        className={styles.cta}
+                        aria-current={router.pathname === '/solicitacao' ? 'page' : undefined}
+                    >
+                        Solicitar projeto
+                        <PiArrowRight className={styles.ctaIcon} aria-hidden="true" />
+                    </Link>
+                </nav>
+
+                <div className={styles.headerActions}>
                     <ThemeToggleButton />
-                </span>
-            </nav>
-            <nav className={styles.mainNav}>
-                <div className={styles.navLinksGroup}>
-                    {NAV_LINKS.map(({ href, label }) => {
-                        const isActive = router.pathname === href;
-                        return (
-                            <Link
-                                key={href}
-                                href={href}
-                                className={`${styles.navLink} ${isActive ? styles.active : ''}`}
-                                aria-current={isActive ? 'page' : undefined}
-                            >
-                                {label}
-                            </Link>
-                        );
-                    })}
+                    <button
+                        type="button"
+                        className={styles.menuButton}
+                        aria-expanded={menuOpen}
+                        aria-controls="main-nav"
+                        aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+                        onClick={() => setMenuOpen((open) => !open)}
+                    >
+                        <span className={styles.menuIcon} aria-hidden="true">
+                            <span /><span /><span />
+                        </span>
+                    </button>
                 </div>
-                <div className={styles.navActionsGroup}>
-                    <Link href="/solicitacao" className={styles.ctaLink}>Solicitar Projeto</Link>
-                    <span className={styles.desktopThemeToggle}>
-                        <ThemeToggleButton />
-                    </span>
-                </div>
-            </nav>
+            </div>
         </header>
     );
 };

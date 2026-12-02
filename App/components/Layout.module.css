@@ -19,10 +19,35 @@
     top: 0;
 }
 
-.titleFull {
+/* ---------- Cabeçalho ---------- */
+
+.header {
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: color-mix(in srgb, var(--color-background) 82%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+.headerInner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px clamp(16px, 4vw, 40px);
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 32px);
+}
+
+.brand {
+    flex-shrink: 0;
     font-family: var(--font-family-body);
     font-weight: 500;
-    font-size: 24px;
+    font-size: 1.4rem;
+    color: var(--color-text);
 }
 
 /* "Autumn" em destaque na marca do cabeçalho */
@@ -31,158 +56,240 @@
     color: var(--color-primary);
 }
 
-.mainHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 40px;
-    font-size: 18px;
-
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-
-    transition: background-color 0.3s ease;
-    background-color: color-mix(in srgb, var(--color-background) 85%, transparent);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-
-    border-bottom: 1px solid color-mix(in srgb, var(--color-text) 15%, transparent);
+.brand:focus-visible,
+.navLink:focus-visible,
+.cta:focus-visible,
+.menuButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 999px;
 }
 
-.brandRow {
+.nav {
+    flex: 1;
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: flex-end;
+    gap: clamp(12px, 2vw, 24px);
 }
 
-/* Cópia "de bolso" do toggle de tema, escondida por padrão — só aparece
-   ao lado do título abaixo de 480px (media query no fim do arquivo). */
-.mobileThemeToggle {
-    display: none;
-}
-
-/* Posição normal do toggle, dentro de .navActionsGroup */
-.desktopThemeToggle {
+.navList {
     display: flex;
     align-items: center;
-}
-
-.mainNav {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+    gap: 4px;
 }
 
 .navLink {
-    margin-right: 25px;
-    transition: color 0.3s ease;
-    position: relative;
-    padding-bottom: 5px;
-    font-size: 16px;
+    display: block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
+    transition: color 0.25s ease, background-color 0.25s ease;
 }
 
 .navLink:hover {
-    color: var(--color-primary);
+    color: var(--color-text);
+    background-color: color-mix(in srgb, var(--color-text) 6%, transparent);
 }
 
-.navLink.active {
+/* Página atual: texto terracota sobre um fundo suave da mesma cor */
+.navLinkActive,
+.navLinkActive:hover {
     color: var(--color-primary);
     font-weight: 600;
+    background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
 }
 
-.navLinksGroup,
-.navActionsGroup {
+.cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2A1A10;
+    background-image: linear-gradient(135deg, #F6C453 0%, #E8923F 55%, #E07A5F 100%);
+    box-shadow: 0 10px 24px -14px rgba(232, 146, 63, 0.9);
+    transition: translate 0.3s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.cta:hover {
+    translate: 0 -2px;
+    box-shadow: 0 14px 30px -14px rgba(232, 146, 63, 0.95);
+}
+
+.ctaIcon {
+    transition: translate 0.3s var(--ease-out);
+}
+
+.cta:hover .ctaIcon {
+    translate: 3px 0;
+}
+
+.headerActions {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 6px;
 }
 
-.ctaLink {
-    background-color: var(--color-primary);
-    color: var(--color-text-title);
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 16px;
-    display: inline-block;
-    text-align: center;
-    transition: transform 0.2s ease-in-out, background-color 0.3s ease, color 0.3s ease;
+/* Botão do menu: só aparece no celular */
+.menuButton {
+    display: none;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
 }
 
-.ctaLink:hover {
-    transform: scale(1.05);
+/* Três traços que viram um X quando o menu abre */
+.menuIcon {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 12px;
 }
 
-@media (max-width: 1024px) {
-    .mainHeader {
-        padding: 15px 20px;
+.menuIcon span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transition: transform 0.3s var(--ease-out), opacity 0.2s ease, top 0.3s var(--ease-out);
+}
+
+.menuIcon span:nth-child(1) {
+    top: 0;
+}
+
+.menuIcon span:nth-child(2) {
+    top: 5px;
+}
+
+.menuIcon span:nth-child(3) {
+    top: 10px;
+}
+
+.headerOpen .menuIcon span:nth-child(1) {
+    top: 5px;
+    transform: rotate(45deg);
+}
+
+.headerOpen .menuIcon span:nth-child(2) {
+    opacity: 0;
+}
+
+.headerOpen .menuIcon span:nth-child(3) {
+    top: 5px;
+    transform: rotate(-45deg);
+}
+
+/* Sombra que aparece conforme a página rola (só com suporte a scroll()) */
+@supports (animation-timeline: scroll()) {
+    .header {
+        animation: headerLift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 120px;
+    }
+
+    @keyframes headerLift {
+        from {
+            box-shadow: 0 0 0 transparent;
+        }
+        to {
+            box-shadow: 0 12px 32px -20px rgba(45, 25, 15, 0.35);
+        }
+    }
+}
+
+/* ---------- Cabeçalho em telas estreitas: menu recolhível ---------- */
+
+/* Abaixo de 900px a barra completa (marca + links + botão + tema) não
+   cabe mais com folga numa linha só */
+@media (max-width: 900px) {
+    .menuButton {
+        display: grid;
+    }
+
+    .headerActions {
+        margin-left: auto;
+    }
+
+    .brand {
+        font-size: 1.25rem;
+    }
+
+    /* O painel do menu desce logo abaixo da barra. Fechado, fica invisível
+       (e fora da ordem do Tab, via visibility). */
+    .nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 16px clamp(16px, 4vw, 40px) 24px;
+        background-color: var(--color-background);
+        border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+        box-shadow: 0 24px 40px -24px rgba(45, 25, 15, 0.4);
+        opacity: 0;
+        visibility: hidden;
+        translate: 0 -8px;
+        transition: opacity 0.25s ease, translate 0.3s var(--ease-out), visibility 0s linear 0.3s;
+    }
+
+    .headerOpen .nav {
+        opacity: 1;
+        visibility: visible;
+        translate: 0 0;
+        transition: opacity 0.25s ease, translate 0.3s var(--ease-out), visibility 0s;
+    }
+
+    .navList {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
     }
 
     .navLink {
-        margin-right: 15px;
-        font-size: 15px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-size: 1.05rem;
     }
 
-    .ctaLink {
-        padding: 8px 16px;
-        font-size: 15px;
-    }
-}
-
-@media (max-width: 768px) {
-    .mainHeader {
-        flex-wrap: wrap;
-        justify-content: space-between;
-        padding: 15px;
-        gap: 20px;
-    }
-
-    .mainNav {
-        width: 100%;
-        justify-content: space-between;
-    }
-
-    .navActionsGroup {
-        gap: 15px;
+    .cta {
+        justify-content: center;
+        padding: 14px 20px;
+        font-size: 1rem;
     }
 }
 
-/*
-  Abaixo de ~410px, os 3 links + botão CTA + toggle de tema não cabem
-  mais numa linha só dentro de .mainNav e o conteúdo passava da largura
-  da viewport, causando overflow horizontal na página inteira.
-
-  Em vez de quebrar tudo em duas linhas centralizadas, o toggle de
-  tema sobe para o lado do título (.brandRow) — ele é renderizado duas
-  vezes no JSX (components/Layout.js): uma cópia fica escondida aqui
-  (.desktopThemeToggle) e a cópia ao lado do título aparece
-  (.mobileThemeToggle). Isso libera espaço suficiente pra manter o
-  restante (links + CTA) numa linha só.
-*/
-@media (max-width: 480px) {
-    .brandRow {
-        width: 100%;
-        justify-content: space-between;
+@media (prefers-reduced-motion: reduce) {
+    .header {
+        animation: none;
     }
 
-    .desktopThemeToggle {
-        display: none;
+    .nav,
+    .headerOpen .nav,
+    .menuIcon span,
+    .cta,
+    .ctaIcon {
+        transition: none;
     }
 
-    .mobileThemeToggle {
-        display: flex;
-        align-items: center;
-    }
-
-    .navLink {
-        margin-right: 10px;
-        font-size: 14px;
-    }
-
-    .ctaLink {
-        padding: 6px 12px;
-        font-size: 14px;
+    .cta:hover,
+    .cta:hover .ctaIcon {
+        translate: none;
     }
 }
 

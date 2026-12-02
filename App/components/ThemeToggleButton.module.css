@@ -1,18 +1,37 @@
+/* Botão redondo, no mesmo formato do botão de menu do cabeçalho */
 .themeToggleButton {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid transparent;
     background: none;
-    border: none;
     cursor: pointer;
-    font-size: 24px;
+    font-size: 1.2rem;
     color: var(--color-text);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.3s ease, transform 0.2s ease-in-out;
+    transition: color 0.25s ease, background-color 0.25s ease, rotate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .themeToggleButton:hover {
     color: var(--color-primary);
-    transform: scale(1.1);
+    background-color: color-mix(in srgb, var(--color-text) 6%, transparent);
+    rotate: 15deg;
+}
+
+.themeToggleButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .themeToggleButton {
+        transition: none;
+    }
+
+    .themeToggleButton:hover {
+        rotate: none;
+    }
 }
 
 /* Tema claro mostra a lua (ativar escuro); tema escuro mostra o sol */

@@ -91,7 +91,8 @@ export default function PortfolioPage() {
             {/* ---------- Cabeçalho ---------- */}
             <section className={styles.header} aria-labelledby="portfolio-title">
                 <div className={styles.headerGlow} aria-hidden="true" />
-                <div className={`${styles.headerInner} fade-in-section`}>
+                {/* enter-on-load (só CSS): o topo aparece sem esperar o JS */}
+                <div className={`${styles.headerInner} enter-on-load`}>
                     <p className={heading.eyebrow}>Portfólio</p>
                     <h1 id="portfolio-title" className={styles.title}>
                         Projetos que <em className={heading.accent}>cultivamos</em>

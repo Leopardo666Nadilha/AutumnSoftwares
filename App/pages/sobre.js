@@ -75,7 +75,8 @@ export default function AboutPage() {
             <section className={styles.intro} aria-labelledby="about-title">
                 <div className={styles.introGlow} aria-hidden="true" />
                 <div className={styles.introInner}>
-                    <div className={`${styles.introText} fade-in-section`}>
+                    {/* enter-on-load (só CSS): o topo aparece sem esperar o JS */}
+                    <div className={`${styles.introText} enter-on-load`}>
                         <p className={heading.eyebrow}>Sobre a Autumn</p>
                         <h1 id="about-title" className={styles.introTitle}>
                             Amadurecendo ideias desde <em className={heading.accent}>2025</em>
@@ -93,7 +94,7 @@ export default function AboutPage() {
                         </dl>
                     </div>
 
-                    <figure className={`${styles.introMedia} fade-in-section`}>
+                    <figure className={`${styles.introMedia} enter-on-load`} style={{ '--enter-delay': '0.15s' }}>
                         <div className={styles.imageFrame}>
                             {/* Maior elemento da tela no desktop: carrega na hora e
                                 com prioridade alta. sizes faz o navegador baixar só a

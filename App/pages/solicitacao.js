@@ -377,7 +377,8 @@ function SolicitacaoForm() {
             {/* ---------- Cabeçalho ---------- */}
             <section className={styles.header} aria-labelledby="request-title">
                 <div className={styles.headerGlow} aria-hidden="true" />
-                <div className={`${styles.headerInner} fade-in-section`}>
+                {/* enter-on-load (só CSS): o topo aparece sem esperar o JS */}
+                <div className={`${styles.headerInner} enter-on-load`}>
                     <p className={heading.eyebrow}>Solicitar projeto</p>
                     <h1 id="request-title" className={styles.title}>
                         Vamos cultivar o seu <em className={heading.accent}>próximo projeto?</em>
@@ -390,7 +391,7 @@ function SolicitacaoForm() {
 
             <div className={styles.layout}>
                 {/* ---------- Formulário em etapas ---------- */}
-                <div className={`${styles.formCard} fade-in-section`}>
+                <div className={`${styles.formCard} enter-on-load`} style={{ '--enter-delay': '0.1s' }}>
                     <ol
                         className={styles.steps}
                         style={{ '--count': STEPS.length, '--progress': (currentStep - 1) / (STEPS.length - 1) }}
@@ -438,7 +439,7 @@ function SolicitacaoForm() {
 
                 {/* ---------- Lateral: próximos passos e contato direto ---------- */}
                 <aside className={styles.aside}>
-                    <section className={`${styles.asideCard} fade-in-section`} aria-labelledby="after-submit-title">
+                    <section className={`${styles.asideCard} enter-on-load`} style={{ '--enter-delay': '0.2s' }} aria-labelledby="after-submit-title">
                         <h2 id="after-submit-title" className={styles.asideTitle}>Depois do envio</h2>
                         <ol className={styles.nextSteps}>
                             {AFTER_SUBMIT.map((text, index) => (
@@ -450,7 +451,7 @@ function SolicitacaoForm() {
                         </ol>
                     </section>
 
-                    <section className={`${styles.asideCard} fade-in-section`} aria-labelledby="direct-contact-title">
+                    <section className={`${styles.asideCard} enter-on-load`} style={{ '--enter-delay': '0.3s' }} aria-labelledby="direct-contact-title">
                         <h2 id="direct-contact-title" className={styles.asideTitle}>Prefere uma conversa mais direta?</h2>
                         <p className={styles.asideText}>
                             Se o formulário não for o ideal para você, envie um resumo da sua ideia por e-mail ou WhatsApp. Estamos prontos para ouvir.
