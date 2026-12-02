@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PiArrowRight, PiArrowUpRight, PiCaretRight } from 'react-icons/pi';
-import { FEATURED_PROJECTS } from '../lib/featuredProjects';
+import { FEATURED_PROJECTS } from '../lib/projects';
 import heading from '../styles/shared/sectionHeading.module.css';
 import styles from './PortfolioHighlights.module.css';
 

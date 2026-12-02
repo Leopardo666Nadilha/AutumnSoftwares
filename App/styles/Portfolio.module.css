@@ -1,114 +1,538 @@
-/* Estilos exclusivos da página de Portfólio (pages/portfolio.js) */
+/* Estilos exclusivos da página de Portfólio (pages/portfolio.js).
+   Selo e destaque em itálico vêm de styles/shared/sectionHeading.module.css. */
 
-.portfolioSectionTitle,
-.portfolioSectionSubtitle {
+.header,
+.projects {
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --gold: #F2B544;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    overflow: clip;
+    padding: clamp(56px, 8vw, 112px) clamp(20px, 6vw, 96px) clamp(48px, 6vw, 80px);
     text-align: center;
 }
 
-.portfolioSectionTitle {
-    margin-top: 40px;
-}
-
-.projectsPortfolio {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 60px;
-}
-
-.portfolioListItem {
-    background-color: color-mix(in srgb, var(--color-background) 95%, #000 5%);
-    border-radius: 20px;
-    padding: 2.5rem;
-    scroll-margin-top: 110px; /* Compensa o header sticky ao chegar via âncora (#id) */
-    border: 2px solid color-mix(in srgb, var(--color-text) 15%, transparent);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    margin-top: 60px;
-    width: 70%;
-}
-
-.portfolioListItem::before {
-    content: '';
+.headerGlow {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 10px;
-    background: linear-gradient(90deg, var(--color-primary), #D69E2E);
-    border-top-left-radius: 20px;
-    border-top-right-radius: 20px;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(40% 60% at 15% 10%, color-mix(in srgb, var(--gold) 15%, transparent), transparent 70%),
+        radial-gradient(35% 55% at 90% 80%, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 70%);
 }
 
-.portfolioListItem:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+.headerInner {
+    max-width: 860px;
+    margin: 0 auto;
 }
 
-.portfolioListItem:target,
-.portfolioListItem.pulse {
-    animation: targetPulse 1.6s ease-out 1;
-}
-
-@keyframes targetPulse {
-    0% {
-        box-shadow: inset 0 0 0 0 color-mix(in srgb, var(--color-primary) 70%, transparent);
-    }
-
-    30% {
-        box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--color-primary) 70%, transparent);
-    }
-
-    100% {
-        box-shadow: inset 0 0 0 5px transparent;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .portfolioListItem:target {
-        animation: none;
-        box-shadow: inset 0 0 0 4px var(--color-primary);
-    }
-}
-
-.portfolioListItem h2 {
-    font-size: 1.75rem;
+.title {
+    margin-top: 18px;
+    font-size: clamp(2.4rem, 5vw, 4.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
     color: var(--color-text);
-    margin-bottom: 0.5rem;
-    transition: color 0.3s ease;
+    text-wrap: balance;
 }
 
-.portfolioListItem:hover h2 {
+.subtitle {
+    margin: 22px auto 0;
+    max-width: 600px;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: color-mix(in srgb, var(--color-text) 80%, transparent);
+    text-wrap: balance;
+}
+
+.jumpNav {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.jumpLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--color-text);
+    background-color: color-mix(in srgb, var(--color-card-background) 70%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+    transition: border-color 0.3s ease, color 0.3s ease, translate 0.3s var(--ease-out);
+}
+
+.jumpLink:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    translate: 0 -2px;
+}
+
+.jumpIndex {
+    font-family: var(--font-family-headings);
+    font-style: italic;
     color: var(--color-primary);
 }
 
-.portfolioListItem p {
-    padding: 10px 0px;
+/* ---------- Projetos ---------- */
+
+.projects {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(24px, 4vw, 48px) clamp(20px, 6vw, 96px) clamp(96px, 12vw, 160px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(96px, 12vw, 168px);
+    box-sizing: content-box;
 }
 
-.portfolioButton {
-    display: inline-block;
-    margin-top: 15px;
-    padding: 8px 16px;
-    background-color: var(--color-footer);
-    color: var(--color-text-title);
+/* Linha de cada projeto: moldura de um lado, texto do outro. Nas linhas
+   pares (projectReverse) os lados se invertem, em zigue-zague. */
+.project {
+    --tilt: -3deg;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    align-items: center;
+    gap: clamp(40px, 6vw, 88px);
+    scroll-margin-top: 110px; /* Compensa o header fixo ao chegar via #id */
+}
+
+.projectReverse {
+    --tilt: 3deg;
+}
+
+.projectReverse .media {
+    order: 2;
+}
+
+/* ---------- Moldura (navegador ou celular) ---------- */
+
+.media {
+    position: relative;
+    isolation: isolate;
+    perspective: 1400px;
+}
+
+/* Brilho quente atrás da moldura */
+.media::before {
+    content: '';
+    position: absolute;
+    inset: 12% 6% -4%;
+    z-index: -1;
+    border-radius: 50%;
+    background:
+        radial-gradient(50% 50% at 30% 40%, color-mix(in srgb, var(--gold) 45%, transparent), transparent),
+        radial-gradient(50% 50% at 70% 60%, color-mix(in srgb, var(--color-primary) 40%, transparent), transparent);
+    filter: blur(50px);
+    opacity: 0.45;
+}
+
+.mediaLink {
+    display: block;
+    border-radius: 18px;
+}
+
+.mediaLink:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 6px;
+}
+
+.browser,
+.phone {
+    background-color: #14100D;
+    border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+    box-shadow:
+        0 40px 80px -36px rgba(40, 18, 8, 0.55),
+        0 16px 32px -20px rgba(40, 18, 8, 0.35);
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s ease, border-color 0.4s ease;
+}
+
+.mediaLink:hover .browser,
+.mediaLink:hover .phone {
+    transform: translateY(-8px);
+    border-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+    box-shadow:
+        0 56px 96px -40px rgba(40, 18, 8, 0.65),
+        0 16px 32px -20px rgba(40, 18, 8, 0.35);
+}
+
+.browser {
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.browserBar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background-color: rgba(38, 30, 25, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.browserDots {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.browserDots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.browserDots span:first-child {
+    background-color: #E07A5F;
+}
+
+.browserUrl {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 12px;
     border-radius: 6px;
+    font-size: 0.78rem;
+    color: rgba(245, 239, 232, 0.65);
+    background-color: rgba(255, 255, 255, 0.06);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.browserScreen {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+}
+
+.phone {
+    position: relative;
+    width: clamp(220px, 24vw, 280px);
+    aspect-ratio: 9 / 19.5;
+    margin: 0 auto;
+    padding: 10px;
+    border-radius: 42px;
+}
+
+.phoneNotch {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    z-index: 2;
+    width: 30%;
+    height: 22px;
+    border-radius: 999px;
+    translate: -50% 0;
+    background-color: #000;
+}
+
+.phoneScreen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 33px;
+}
+
+.screenshot {
+    object-fit: cover;
+    transition: scale 0.8s var(--ease-out);
+}
+
+.mediaLink:hover .screenshot {
+    scale: 1.03;
+}
+
+/* Capa para projetos ainda sem print: nome em destaque sobre fundo quente */
+.cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    text-align: center;
+    background:
+        radial-gradient(60% 70% at 25% 20%, rgba(242, 181, 68, 0.35), transparent 70%),
+        radial-gradient(60% 70% at 80% 85%, rgba(224, 122, 95, 0.4), transparent 70%),
+        linear-gradient(160deg, #2A1D16, #18110E);
+}
+
+/* Grade fina por cima da capa, sumindo nas bordas */
+.cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(closest-side, #000, transparent);
+}
+
+.coverName {
+    position: relative;
+    font-family: var(--font-family-headings);
+    font-style: italic;
+    font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+    line-height: 1.15;
+    color: #FFF7EC;
+    text-wrap: balance;
+}
+
+.coverDomain {
+    position: relative;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    color: rgba(245, 239, 232, 0.6);
+}
+
+/* Destaque ao chegar via /portfolio#id (classe adicionada pelo JS) */
+.highlighted .browser,
+.highlighted .phone {
+    animation: highlight 1.8s ease-out;
+}
+
+/* ---------- Texto do projeto ---------- */
+
+.body {
+    position: relative;
+    isolation: isolate;
+}
+
+.bigIndex {
+    position: absolute;
+    top: -0.45em;
+    left: -0.08em;
+    z-index: -1;
+    font-family: var(--font-family-headings);
+    font-style: italic;
+    font-size: clamp(6rem, 12vw, 10rem);
+    line-height: 1;
+    color: color-mix(in srgb, var(--color-text) 6%, transparent);
+    user-select: none;
+}
+
+.category {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.category::before {
+    content: '';
+    width: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background-image: linear-gradient(90deg, var(--gold), var(--color-primary));
+}
+
+.projectTitle {
+    margin-top: 14px;
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+    line-height: 1.15;
+    color: var(--color-text);
+}
+
+.description {
+    margin-top: 18px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: color-mix(in srgb, var(--color-text) 82%, transparent);
+}
+
+.tags {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
     font-weight: 500;
-    transition: transform 0.2s ease, filter 0.2s ease;
+    color: var(--color-text);
+    background-color: color-mix(in srgb, var(--color-primary) 9%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
 }
 
-.portfolioButton:hover {
-    transform: scale(1.05);
+.actions {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.portfolioButtonLive {
-    background-color: var(--color-button-portfolio);
+.primaryAction,
+.secondaryAction {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: translate 0.3s var(--ease-out), box-shadow 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.primaryAction {
+    color: #2A1A10;
+    background-image: linear-gradient(135deg, #F6C453 0%, #E8923F 55%, #E07A5F 100%);
+    box-shadow: 0 12px 28px -14px rgba(232, 146, 63, 0.85);
+}
+
+.primaryAction:hover {
+    translate: 0 -2px;
+    box-shadow: 0 18px 34px -14px rgba(232, 146, 63, 0.95);
+}
+
+.secondaryAction {
+    color: var(--color-text);
+    border: 1px solid color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+.secondaryAction svg {
+    font-size: 1.15rem;
+}
+
+.secondaryAction:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    translate: 0 -2px;
+}
+
+.primaryAction:focus-visible,
+.secondaryAction:focus-visible,
+.jumpLink:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* ---------- Animações ---------- */
+
+/* A moldura entra subindo e se endireitando conforme aparece na tela.
+   Sem suporte, fica parada na posição final. */
+@supports (animation-timeline: view()) {
+    .mediaLink {
+        animation: frameIn linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+    }
+
+    @keyframes frameIn {
+        from {
+            opacity: 0.3;
+            transform: translateY(70px) rotate(var(--tilt)) scale(0.94);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+}
+
+@keyframes highlight {
+    0% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 70%, transparent);
+    }
+    35% {
+        box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-primary) 55%, transparent);
+    }
+    100% {
+        box-shadow: 0 0 0 16px transparent;
+    }
+}
+
+/* ---------- Responsivo ---------- */
+
+/* Uma coluna: moldura em cima, texto embaixo, em todos os projetos */
+@media (max-width: 1024px) {
+    .projects {
+        max-width: 680px;
+    }
+
+    .project {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .projectReverse .media {
+        order: 0;
+    }
+
+    .bigIndex {
+        top: -0.4em;
+    }
 }
 
 @media (max-width: 768px) {
-    .portfolioListItem {
-        width: 95%;
-        padding: 1.5rem;
+    .jumpLink {
+        font-size: 0.85rem;
+        padding: 7px 13px;
+    }
+
+    .bigIndex {
+        font-size: 5.5rem;
+    }
+
+    .phone {
+        border-radius: 36px;
+    }
+
+    .phoneScreen {
+        border-radius: 27px;
+    }
+}
+
+/* ---------- Acessibilidade: movimento reduzido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .mediaLink,
+    .highlighted .browser,
+    .highlighted .phone {
+        animation: none;
+    }
+
+    .browser,
+    .phone,
+    .screenshot,
+    .jumpLink,
+    .primaryAction,
+    .secondaryAction {
+        transition: none;
+    }
+
+    .mediaLink:hover .browser,
+    .mediaLink:hover .phone {
+        transform: none;
+    }
+
+    .mediaLink:hover .screenshot {
+        scale: 1;
+    }
+
+    .highlighted .browser,
+    .highlighted .phone {
+        box-shadow: 0 0 0 4px var(--color-primary);
     }
 }

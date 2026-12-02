@@ -4,7 +4,7 @@ import { PiArrowRight, PiArrowUpRight, PiBrowser, PiDeviceMobile, PiGearSix } fr
 import ScrollDownIndicator from './ScrollDownIndicator';
 import styles from './Hero.module.css';
 import mainBg from '../public/main-bg.jpg';
-import { FEATURED_PROJECTS } from '../lib/featuredProjects';
+import { FEATURED_PROJECTS } from '../lib/projects';
 
 // Folhas que caem pelo hero. Valores fixos (e não Math.random) para o HTML
 // do servidor e do navegador serem idênticos na hidratação.

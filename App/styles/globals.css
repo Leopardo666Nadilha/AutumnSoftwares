@@ -29,9 +29,7 @@
     --color-primary: #D95F43;           /* Laranja "Terracota" (Para botões e CTAs) */
     --color-accent: #5A6349;            /* Verde "Oliva" (Para detalhes ou subtítulos) */
     --color-card-background: #FAF8F5;   /* Cor de fundo para os cards no modo claro */
-    --color-footer: #5A6349;            /* Verde oliva dos botões do portfólio (o rodapé tem cores próprias em Layout.module.css) */
-    --color-button-portfolio: #2A2726;  /* Cor de fundo para os botoes do portfólio no modo claro */
-  }
+}
 
 /* Substitui o media query por uma classe .dark para o funcionamento do botão do modo de tema*/
 :root.dark {
@@ -41,7 +39,6 @@
     --color-accent: #8C9A79;            /* Verde "Oliva" (Mais claro) */
     --color-text-title: #EAE6E3;        /* Mantém a mesma cor para títulos em fundo escuro */
     --color-card-background: #2A2726;   /* Cor de fundo para os cards no modo escuro */
-    --color-button-portfolio: #E07A5F;  /* Cor de fundo para os botoes do portfólio no modo escuro */
 }
 
 html, body, div, span, applet, object, iframe,

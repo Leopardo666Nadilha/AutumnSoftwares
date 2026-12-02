@@ -6,7 +6,7 @@ import { useRouter } from 'next/router';
 import styles from './Layout.module.css';
 import typography from '../styles/shared/typography.module.css';
 import { SITE_NAME, DEFAULT_OG_IMAGE, STRUCTURED_DATA, CONTACT } from '../lib/siteConfig';
-import { FEATURED_PROJECTS } from '../lib/featuredProjects';
+import { FEATURED_PROJECTS } from '../lib/projects';
 
 const NAV_LINKS = [
     { href: '/', label: 'Início' },
